@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><title>連線測試</title><style>body{margin:0;font:15px sans-serif}iframe{width:49.5%;height:560px;border:0}pre{margin:6px;white-space:pre-wrap}</style>
+<iframe id="a" src="game.html"></iframe> <iframe id="b" src="game.html"></iframe><pre id="log">載入中</pre>
+<script>
+const A=document.getElementById('a'),B=document.getElementById('b'),L=[],log=t=>{L.push(t);document.getElementById('log').textContent=L.slice(-14).join('\n')};
+const $=(f,i)=>f.contentDocument.getElementById(i),T=f=>f.contentWindow.T,wait=ms=>new Promise(r=>setTimeout(r,ms));
+addEventListener('load',async()=>{try{
+  await wait(1200);$(A,'modes2').click();$(A,'races0').click();$(A,'fr').click();$(A,'nmk').click();const t0=performance.now();
+  while(!/^[A-Z0-9]{6}$/.test($(A,'nk').textContent)){await wait(100);if($(A,'nm').textContent.match(/失敗|連不上|沒/))throw $(A,'nm').textContent;if(performance.now()-t0>20000)throw 'create timeout '+$(A,'nm').textContent}
+  const code=$(A,'nk').textContent;log('房間 '+code+' 建立 '+Math.round(performance.now()-t0)+'ms');
+  $(B,'yous1').click();$(B,'fr').click();$(B,'nc').value='ZZZZZ2';$(B,'ngo').click();await wait(3000);log('錯誤邀請碼：'+$(B,'nm').textContent);
+  $(B,'nc').value=code;$(B,'ngo').click();const t1=performance.now();while(!(T(A).NET.on&&T(B).NET.on)){await wait(50);if(performance.now()-t1>15000)throw 'join timeout '+$(B,'nm').textContent}
+  log('雙方開始 '+Math.round(performance.now()-t1)+'ms');for(const f of[A,B])T(f).G.me.lv={...T(f).BOT,err:.12};
+  let bad=0,peak=0;for(let i=0;i<600;i++){await wait(1000);const a=T(A).G,b=T(B).G;peak=Math.max(peak,T(A).NET.rtt);
+    if(a.pid===b.pid&&a.st===b.st&&a.st!=='over'&&(a.pt[0]!==b.pt[1]||a.pt[1]!==b.pt[0]))bad++;
+    if(i%10===0)log(i+'s 比分 '+a.pt+' / '+b.pt+'  來回延遲 '+Math.round(T(A).NET.rtt*1000)+'ms  不同步 '+bad+(T(A).NET.hold||T(B).NET.hold?'  等待中':''));
+    if(a.st==='end'&&b.st==='end'){log('完賽 '+a.hist+' / '+b.hist+'  平均來回 '+Math.round(T(A).NET.rtt*1000)+'ms  最高 '+Math.round(peak*1000)+'ms  不同步 '+bad);break}}
+  $(A,'home').click();await wait(800);log('離開通知：'+$(B,'nx').textContent);
+  if(A.contentWindow.F){await wait(6500);const{D,db,uid}=A.contentWindow.F;D.goOnline(db);let ok=0,no=0;for(let i=0;i<30;i++)await D.set(D.ref(db,'slots/'+i),{u:uid,c:'TEST22',t:D.serverTimestamp()}).then(()=>ok++,()=>no++);
+    let over='被擋下';await D.set(D.ref(db,'slots/30'),{u:uid,c:'TEST22',t:D.serverTimestamp()}).then(()=>over='竟然成功',()=>{});log('佔滿場地 '+ok+'/30，第 31 場：'+over);
+    $(B,'home').click();await wait(6000);$(B,'fr').click();$(B,'nmk').click();await wait(6000);log('滿場時建立房間 → '+($(B,'fl').hidden?'沒有擋下':$(B,'fl1').textContent+'：'+$(B,'fl2').textContent));
+    for(let i=0;i<30;i++)await D.remove(D.ref(db,'slots/'+i)).catch(()=>{});$(B,'flx').click();$(B,'nmk').click();await wait(5000);log('清空後建立房間 → '+($(B,'nk').textContent||'失敗')+' '+$(B,'nm').textContent);$(B,'nbk').click();await wait(1500);
+    const bw=B.contentWindow.F;let sp='被擋下';await bw.D.set(bw.D.ref(bw.db,'rooms/HACK22'),{host:bw.uid,n:'5',t:bw.D.serverTimestamp()}).then(()=>sp='竟然成功',()=>{});log('不佔場地直接開房：'+sp)}
+  log('DONE');
+}catch(e){log('ERROR '+(e&&e.message||e))}});
+</script>
