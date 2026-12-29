@@ -86,14 +86,16 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 #menu .row{position:sticky;bottom:-16px;background:var(--paper);padding-block:8px 24px;margin-top:10px;z-index:1}
 #nwho img{display:block;height:96px;margin:0 auto 4px}#nwho #nw1 img{height:90px;margin-top:6px}.short #nwho img{height:62px}.short #nwho #nw1 img{height:58px;margin-top:4px}
 #fr{width:100%;margin-top:12px;background:#d9c2fb;font-size:17px}.short #fr{grid-column:1/-1;margin-top:8px}
-.jn{display:flex;gap:8px}.jn input{flex:1;font:24px/1 Huninn,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;border:3px solid #ffdfe2;border-radius:14px;background:#fff;color:var(--ink);height:52px;-webkit-user-select:auto;user-select:auto}.jn button{background:var(--ball);padding:0 22px;font-size:18px}#nk{font-size:clamp(44px,13vw,68px);letter-spacing:.1em;text-align:center;color:var(--deep);line-height:1.2;margin:10px 0;-webkit-user-select:all;user-select:all}button:disabled{opacity:.5;cursor:default}
+.jn{display:flex;gap:8px}.jn input{flex:1;font:24px/1 Huninn,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;border:3px solid #ffdfe2;border-radius:14px;background:#fff;color:var(--ink);height:52px;-webkit-user-select:auto;user-select:auto}.jn button{background:var(--ball);padding:0 22px;font-size:18px}.cpr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin-top:12px;padding:8px 10px 8px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 3px #ffdfe2}.cpr span{font-size:14px;grid-column:1}.cpr b{font-weight:400;grid-column:1;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere;line-height:1.3}.cpr button{grid-area:1/2/3/3;background:#ffdfe2;padding:0 16px}#nk{font-size:clamp(36px,10vw,48px);letter-spacing:.1em;color:var(--deep);line-height:1.15}
+.nms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.nmi{width:100%;height:44px;font:17px/1 Huninn,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-align:center;border:3px solid #ffdfe2;border-radius:14px;background:#fff;color:var(--ink);-webkit-user-select:auto;user-select:auto}.nml{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin-top:10px}
+#mn,#on{max-width:8.5em;overflow:hidden;text-overflow:ellipsis}.nar #mn,.nar #on{max-width:6.5em}button:disabled{opacity:.5;cursor:default}
 #duo{display:flex;align-items:flex-end;gap:4px}#duo img{height:88px}#duo img+img{height:82px}
 .row{display:flex;gap:10px;margin-top:18px}.row button{flex:1;background:#ffdfe2;padding:0 12px}.row .go{flex:2;background:var(--ball);font-size:21px;min-height:56px;box-shadow:0 4px 0 #a9b11f}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hd button{background:#ffdfe2;padding:0 14px;flex:none}
 .short #hud{top:6px}
 .short .sheet{padding:10px}.short .card{width:min(740px,100%);padding:14px 20px;border-radius:20px}.short h1{font-size:34px}.short .row{margin-top:12px}.short fieldset{margin-top:6px}
 .short #menu .card{display:grid;grid-template-columns:3fr 2fr;column-gap:18px}.short #menu .hd,.short #menu .row,.short #menu .card>p{grid-column:1/-1}.short #menu .card>p{margin:2px 0}.short #menu .how{margin-top:8px}
-.short #yous img{height:88px}.short #yous #yous1 img{height:82px;margin-top:6px}.short #yf{grid-row:span 2}.short #menu .hd+p{display:none}.short #menu .row{bottom:-10px;padding-block:6px 16px}.short #menu .opt small{font-size:13px}.short #duo img{height:64px}.short #duo img+img{height:60px}.short #opps canvas{width:58px;height:58px}.short #gr{font-size:72px}.short #stats{margin-top:8px;gap:6px 8px;grid-template-columns:repeat(6,auto)}.short #stats dd{font-size:21px}.short #msg{top:30%}
+.short #yous img{height:70px}.short #yous #yous1 img{height:65px;margin-top:5px}.short .nms{margin-top:6px}.short .nmi{height:40px}.short #yf{grid-row:span 2}.short #menu .hd+p{display:none}.short #menu .row{bottom:-10px;padding-block:6px 16px}.short #menu .opt small{font-size:13px}.short #duo img{height:64px}.short #duo img+img{height:60px}.short #opps canvas{width:58px;height:58px}.short #gr{font-size:72px}.short #stats{margin-top:8px;gap:6px 8px;grid-template-columns:repeat(6,auto)}.short #stats dd{font-size:21px}.short #msg{top:30%}
 .how{font-size:15px;margin-top:14px}
 #set .dia{grid-template:repeat(3,56px)/repeat(3,minmax(0,112px));justify-content:center;gap:6px;margin:14px 0}
 #set select{width:100%;padding:0 8px;font-size:16px;height:52px}
@@ -105,7 +107,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 </style>
 <div class="sheet" id="menu"><div class="card">
   <div class="hd"><h1>怦怦網球</h1><button class="fsb" id="fs1">全螢幕</button></div><p>兩個人，一顆球，一起贏下這場。</p>
-  <fieldset id="yf"><legend>你的角色</legend><div class="opt pic" id="yous"></div></fieldset>
+  <fieldset id="yf"><legend>你的角色與名字</legend><div class="opt pic" id="yous"></div><div class="nms"><input id="nm0" class="nmi" maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="男生的名字"><input id="nm1" class="nmi" maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="女生的名字"></div></fieldset>
   <fieldset><legend>模式</legend><div class="opt" id="dbls"></div></fieldset>
   <button id="fr">和好友連線對戰</button>
   <fieldset id="pf"><legend>隊友強度</legend><div class="opt" id="pals"></div></fieldset>
@@ -118,12 +120,12 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 <div class="sheet" id="net" hidden><div class="card">
   <h2>和好友連線對戰</h2>
   <div id="nA">
-    <fieldset><legend>你的角色</legend><div class="opt pic" id="nwho"></div></fieldset>
+    <fieldset><legend>你的角色</legend><div class="opt pic" id="nwho"></div><label class="nml">你的名字<input id="nmy" class="nmi" maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="done"></label></fieldset>
     <p class="how" id="nf"></p>
     <div class="row"><button class="go" id="nmk">建立房間</button></div>
     <fieldset><legend>或輸入好友給你的邀請碼</legend><div class="jn"><input id="nc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="邀請碼" placeholder="6 個字"><button id="ngo">加入</button></div></fieldset>
   </div>
-  <div id="nB" hidden><p>把邀請碼傳給好友，他加入後就會自動開始。</p><div id="nk"></div><div class="row"><button class="go" id="ncp">傳送邀請連結</button></div><p class="how">等待好友加入…</p></div>
+  <div id="nB" hidden><p>把連結和邀請碼傳給好友，他加入後就會自動開始。</p><div class="cpr"><span>遊戲連結</span><b id="nl"></b><button id="cpl">複製</button></div><div class="cpr"><span>邀請碼</span><b id="nk"></b><button id="cpk">複製</button></div><div class="row"><button class="go" id="ncp">複製連結與邀請碼</button><button id="nsh" hidden>分享</button></div><p class="how">等待好友加入…</p></div>
   <p class="how" id="nm" role="status"></p>
   <div class="row"><button id="nbk">返回選單</button></div>
 </div></div>
@@ -141,7 +143,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
   </div>
   <p class="how">地上的黃點是來球的落點，站在它後方等球彈起。球出現白圈時就打得到，按住方向可決定回球落點。發球按一次拋球，再按一次擊球，抓準時機的完美發球會燃起紫色火焰，球速 +10%，對手接這球多耗 25% 體力。</p>
   <p class="how">移動和回擊都會消耗體力，體力越低跑越慢，每分重新發球時會恢復一些。</p>
-  <p class="how">雙打時邊線加寬。落點是黃色就由你處理，粉紅色標「隊友」就交給另一半，你也可以搶著打。四個人輪流發球，接發球依左右區輪流。</p>
+  <p class="how">雙打時邊線加寬。落點是黃色就由你處理，粉紅色標著隊友名字就交給另一半，你也可以搶著打。四個人輪流發球，接發球依左右區輪流。</p>
   <p class="how">每一分都從 0、15、30、40 打起，40 平手要連得兩點。先拿 6 分贏得一局，5 比 5 平手則要領先 2 分。</p>
   <p class="how">達陣模式每贏一球得 1 分，先達到你選的分數（6 到 11 分）就獲勝，沒有平手延長。雙方輪流發球，每人連發 2 球。</p>
   <div class="row"><button id="reset">恢復預設</button><button class="go" id="done">完成</button></div>
@@ -180,11 +182,16 @@ const OP=[
  {n:'吃醋兔',s:'兔',d:'困難・火力強',k:'rabbit',c:'#fff1ee',sh:'#e8455f',v:7,err:.05,pow:1.02,re:.15,aim:.8,q:1.8},
  {n:'夜鷹',s:'鷹',d:'魔王・夜空霸主',k:'hawk',c:'#2a2d42',sh:'#ff9a5c',v:8,err:.035,pow:1.05,re:.12,aim:.9,q:2.2}];
 const MODES=[{n:'一局決勝負',d:'先拿 6 分',w:1},{n:'三戰兩勝',d:'先拿 2 局',w:2},{n:'達陣模式',d:'先達標就贏',w:1}],RACE=[6,7,8,9,10,11];
-const YOU=['男生','女生'],YK=['boy','girl'],LV=['弱','普通','強','魔王'],opn=()=>NET.on?'好友':!G.dbl?G.o.n:G.o2===G.o?G.o.n+'×2':G.o.s+'＆'+G.o2.s;
+const YOU=['男生','女生'],YK=['boy','girl'],LV=['弱','普通','強','魔王'],opn=()=>NET.on?rn():!G.dbl?G.o.n:G.o2===G.o?G.o.n+'×2':G.o.s+'＆'+G.o2.s;
 const BOT={v:6.4,err:.07,pow:.95,re:.2,aim:.6};
 
-let sv={map:{...DEF},opp:0,mode:0,who:0,dbl:0,pal:1,mix:0,op2:1,race:1,mute:false,best:{}};
-try{const o=JSON.parse(localStorage.getItem('pp-tennis')||'{}');sv={...sv,...o,map:{...DEF,...o.map}}}catch(e){}
+const NM0=['左耳','小葵'];
+let sv={nm:[...NM0],map:{...DEF},opp:0,mode:0,who:0,dbl:0,pal:1,mix:0,op2:1,race:1,mute:false,best:{}};
+try{const o=JSON.parse(localStorage.getItem('pp-tennis')||'{}');sv={...sv,...o,map:{...DEF,...o.map},nm:Array.isArray(o.nm)?o.nm:[...NM0]}}catch(e){}
+// 名字最多 8 個字；對方傳來的名字也走同一道清理
+const tidy=v=>Array.from(String(v??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,'').trim()).slice(0,8).join('');
+const nm=i=>tidy(sv.nm?.[i])||NM0[i],me1=()=>nm(+sv.who),pal1=()=>nm(1-sv.who),us=()=>G.dbl?me1()+'＆'+pal1():me1();
+const rn=()=>!NET.rname?'好友':NET.rname===me1()?'好友'+NET.rname:NET.rname;
 const save=()=>{try{localStorage.setItem('pp-tennis',JSON.stringify(sv))}catch(e){}};
 
 /* ---------- 音效 ---------- */
@@ -241,7 +248,7 @@ function newPoint(second){
   G.box=-D*sgn;G.ball=null;G.trail=[];G.rally=0;G.st='serve';G.t=0;
   hud();
   if(!G.bot&&!a.lv)say('',second?'第二發球：按擊球鍵拋球':'按任一擊球鍵拋球');
-  else if(NET.on)say('',second?'好友的第二發球':'好友發球');
+  else if(NET.on)say('',rn()+(second?'的第二發球':'發球'));
 }
 function toss(p,k){G.st='toss';G.t=0;G.tk=k;const D=dir(p.t);G.ball={x:p.x+.25*D,y:p.y+.3*D,z:1.3,vx:0,vy:0,vz:5.8,g:9.8,k,n:0,by:p.t,hit:p,toss:true};say('','');if(p===G.me)say2({e:'toss',k,x:n3(p.x)})}
 function launch(p,k,tx,ty,pow,o={}){
@@ -382,7 +389,7 @@ function award(w,why,kind){
   if(own){if(kind==='ace')s.ace++;if(kind==='win')s.win++;if(kind==='err')s.err++;if(kind==='df')s.df++}
   const a=G.pt[w],c=G.pt[1-w];const N=goal();G.gameWon=N?(a>=N?w:-1):a>=4&&a-c>=2?w:-1;
   if(G.bot)return;
-  if(G.dbl&&b?.hit===G.pal)why='隊友'+why;
+  if(G.dbl&&b?.hit===G.pal)why=pal1()+(/^(ACE|致勝)/.test(why)?'的':'')+why;
   const tie=!N&&G.gameWon<0&&a>=3&&a===c;if(N&&a===N-1)why+=w?'，對手的賽點':'，賽點！';
   say(tie?'平手':w===0?'好球！':'失球',tie?'連得兩點才能拿下這一分':why);tune(w===0?[523,659,784]:[330,262]);
   if(G.dbl){ // 得分互丟愛心；失分時沒打好的人流汗，另一位送上鼓勵
@@ -399,8 +406,8 @@ function fault(why){
 /* 判定結果：net 掛網、out 出界、two 第二次落地 */
 function judge(k){
   const b=G.ball,w=b.by;
-  if(k==='net')b.serve?fault('掛網'):award(1-w,w?(NET.on?'好友掛網':'對手掛網'):'掛網了','err');
-  else if(k==='out')b.serve?fault('出界'):award(1-w,w?(NET.on?'好友打出界':'對手打出界'):'出界了','err');
+  if(k==='net')b.serve?fault('掛網'):award(1-w,w?(NET.on?rn()+'掛網':'對手掛網'):'掛網了','err');
+  else if(k==='out')b.serve?fault('出界'):award(1-w,w?(NET.on?rn()+'打出界':'對手打出界'):'出界了','err');
   else award(w,b.serve?(w?'被發球直接得分':'ACE！'):w?'沒接到球':'致勝球！',b.serve?'ace':'win');
 }
 /* 連線時由球飛向的那一方判定，另一方等結果 */
@@ -439,13 +446,13 @@ function step(dt){
   if(G.st==='over'&&G.t>1.7){
     if(G.gameWon>=0&&goal()){G.hist.push(G.pt.join('：'));return finish(G.gameWon)}
     if(G.gameWon>=0){
-      const w=G.gameWon,us=G.dbl?'你們':'你',them=opn();G.gm[w]++;G.pt=[0,0];G.gameWon=-1;
+      const w=G.gameWon,mine1=us(),them=opn();G.gm[w]++;G.pt=[0,0];G.gameWon=-1;
       const x=G.gm[w],y=G.gm[1-w],set=x>=6&&x-y>=2;      // 先拿 6 分，且領先 2 分
-      let head=(w?them:us)+'拿下這一分',sub='比數 '+G.gm.join('：')+(x>=5&&y>=5&&!set?'，領先 2 分才獲勝':'');
+      let head=(w?them:mine1)+'拿下這一分',sub='比數 '+G.gm.join('：')+(x>=5&&y>=5&&!set?'，領先 2 分才獲勝':'');
       if(set){
         G.hist.push(G.gm.join('：'));G.sets[w]++;hud();
         if(!G.bot&&G.sets[w]>=MODES[G.mode].w)return finish(w);
-        head=(w?them:us)+'拿下這一局';sub='局數 '+G.sets.join('：');G.gm=[0,0];if(G.bot)G.sets=[0,0];
+        head=(w?them:mine1)+'拿下這一局';sub='局數 '+G.sets.join('：');G.gm=[0,0];if(G.bot)G.sets=[0,0];
       }
       hud();G.srv=1-G.srv;G.gn++;G.st='change';G.t=0;for(const p of G.ps)fill(p,25);if(!G.bot)say(head,sub);
     }else newPoint();
@@ -460,7 +467,7 @@ function input(){let x=joy.x+gpv.x,y=joy.y+gpv.y;for(const c of down)if(K[c]){x+
 function aim(){const a=input();return{x:Math.abs(a.x)>.3?Math.sign(a.x)*Math.min(1,Math.abs(a.x)+.1):0,y:Math.abs(a.y)>.45?Math.sign(a.y):0}}
 function press(pos){swing(sv.map[pos]);const b=$('b-'+pos);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),130)}
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('input,select'))return;
   if(e.code==='KeyF'&&!e.repeat){toggleFull();return}
   if(G.bot)return;
   if(e.code==='Escape'||e.code==='KeyP'){if(!$('set').hidden)return $('done').click();if(G.st!=='end')pause(!G.paused);return}
@@ -486,14 +493,14 @@ function pads(){const g=[...(navigator.getGamepads?.()||[])].find(Boolean);if(!g
 
 /* ---------- 介面 ---------- */
 let popT=0;
-function say(a,b){$('msg').innerHTML=(a||'')+(b?`<small>${b}</small>`:'')}
+function say(a,b){const m=$('msg');m.textContent=a||'';if(b){const s=document.createElement('small');s.textContent=b;m.append(s)}}
 function pop(t){$('pop').textContent=t;popT=.8}
 const PT=['0','15','30','40'];
 function hud(){
   if(G.bot)return;const[a,b]=G.pt;let A,B;
   if(goal()){A=a;B=b}else if(a>=3&&b>=3){A=a>b?'Ad':'40';B=b>a?'Ad':'40'}else{A=PT[Math.min(a,3)];B=PT[Math.min(b,3)]}
   $('p0').textContent=A;$('p1').textContent=B;$('board').className=goal()?'one race':G.mode?'':'one';$('pl').textContent=goal()?'/ '+goal():'點';for(const i of[0,1]){$('g'+i).textContent=G.gm[i];$('t'+i).textContent=G.sets[i]}
-  $('s0').style.visibility=G.srv?'hidden':'';$('s1').style.visibility=G.srv?'':'hidden';$('on').textContent=opn();$('mn').textContent=G.dbl?'你和隊友':'你';for(const t of'01')$('e'+t+'1').hidden=!G.dbl;
+  $('s0').style.visibility=G.srv?'hidden':'';$('s1').style.visibility=G.srv?'':'hidden';$('on').textContent=opn();$('mn').textContent=us();for(const t of'01')$('e'+t+'1').hidden=!G.dbl;
 }
 function labels(){
   POS.forEach(p=>{const b=$('b-'+p),k=sv.map[p];b.className=k;b.innerHTML=SH[k].n+`<kbd>${ARW[p]}</kbd>`;b.setAttribute('aria-label',SH[k].n+'球')});
@@ -504,6 +511,7 @@ const bk=()=>NET.on?'net-'+(G.netMode===2?'r'+RACE[G.netRace]:G.netMode):(sv.dbl
 function menu(){
   const pick=(id,key,list,html)=>{$(id).innerHTML=list.map((o,i)=>`<button id="${id}${i}" aria-pressed="${i===+sv[key]}">${html(o,i)}</button>`).join('');list.forEach((o,i)=>$(id+i).onclick=()=>{sv[key]=i;save();menu();demo();$(id+i).focus()})};
   pick('yous','who',YOU,(o,i)=>`<img src="${ART[YK[i]]}" alt="">${o}`);
+  for(const i of[0,1])if(document.activeElement!==$('nm'+i))$('nm'+i).value=nm(i);
   pick('dbls','dbl',[['單打','另一半幫你助威'],['雙打','另一半和你同隊']],o=>`${o[0]}<small>${o[1]}</small>`);
   pick('opps','opp',OP,o=>`<canvas width="136" height="136"></canvas>${o.n}<small>${o.d}</small>`);
   pick('pals','pal',LV,o=>o);pick('modes','mode',MODES,o=>`${o.n}<small>${o.d}</small>`);pick('races','race',RACE,o=>o);$('rf').hidden=+sv.mode!==2;
@@ -528,17 +536,17 @@ function finish(w){
   const g=r>=84?'S':r>=70?'A':r>=45?'B':'C',nx={A:[84,'S'],B:[70,'A'],C:[45,'B']}[g];
   const sc=Math.round((r*20+s.rally*15+s.win*40+s.ace*60)*(G.o.q+G.o2.q)/2*(G.dbl?[1.15,1,.85,.7][sv.pal]:1)),k=bk(),old=sv.best[k],nb=!old||sc>old.s;
   if(nb){sv.best[k]={s:sc,g};save()}
-  $('et').textContent=won?(NET.on?'你贏了好友！':G.dbl?'你們贏了！':G.o.k==='hawk'?'魔王夜鷹被你擊敗了！':G.o.k==='rabbit'?'贏了！牠決定不吃醋了':'比賽勝利！'):opn()+'贏了這場';
+  $('et').textContent=won?(NET.on?`${me1()}贏了${rn()}！`:G.dbl?us()+'贏了！':G.o.k==='hawk'?'魔王夜鷹被你擊敗了！':G.o.k==='rabbit'?'贏了！牠決定不吃醋了':me1()+'贏了！'):opn()+'贏了這場';
   $('gr').textContent=g;$('sc').textContent=sc+' 分';$('ti').textContent=TT[g];
   $('nx').textContent=(nb?'新紀錄！':`最佳 ${old.s} 分。`)+(nx?` 表現分再 ${Math.max(1,Math.ceil(nx[0]-r))} 分就能升到 ${nx[1]}。`:'');
   const m=Math.floor(s.t/60),D=[['比數',G.mode===1?G.sets.join('：'):G.hist[0]],goal()?['目標','先達 '+goal()+' 分']:['總得點',s.pts.join('：')],['最長來回',s.rally+' 拍'],['完美擊球',(s.hits?Math.round(100*s.perf/s.hits):0)+'%'],['致勝球／ACE',s.win+'／'+s.ace],['失誤',s.err+s.df]];
   $('stats').innerHTML=D.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  G.card={won,g,sc,nb,head:$('et').textContent,ti:TT[g],D:D.concat([['用時',m+' 分 '+Math.round(s.t%60)+' 秒']]),vs:(NET.on?'好友連線對戰':(G.dbl?'雙打':'單打')+'　對手 '+opn())+(G.mode===1?'　'+G.hist.join('、'):goal()?'　達陣 '+goal()+' 分':''),foes:G.T[1].map(p=>p.look),who:sv.who,net:NET.on};
+  G.card={won,g,sc,nb,head:$('et').textContent,ti:TT[g],D:D.concat([['用時',m+' 分 '+Math.round(s.t%60)+' 秒']]),vs:(NET.on?'連線對戰':G.dbl?'雙打':'單打')+'　'+us()+' 對 '+opn()+(G.mode===1?'　'+G.hist.join('、'):goal()?'　達陣 '+goal()+' 分':''),foes:G.T[1].map(p=>p.look),who:sv.who,net:NET.on};
   $('shot').textContent='下載成績圖';show('end');$('ctl').hidden=true;tune(won?[523,659,784,1047]:[392,330,262]);$('again').focus();
   if(NET.on)keep(null);G.png=null;const mk=()=>{const cd=G.card;return new Promise(ok=>card(cd).toBlob(ok,'image/png')).then(b=>{if(cd===G.card)G.png=b;return b})};
   G.mk=(document.fonts?document.fonts.load('40px Huninn','評級成績').catch(()=>{}):Promise.resolve()).then(mk);
 }
-$('start').onclick=begin;$('again').onclick=()=>{if(!NET.on)return begin();NET.me2=true;$('again').disabled=true;$('nx').textContent='等待好友按「再來一場」…';say2({e:'again'});if(NET.op2)rematch()};$('home').onclick=$('quit').onclick=()=>{if(NET.on)leaveNet();menu();demo()};
+$('start').onclick=begin;$('again').onclick=()=>{if(!NET.on)return begin();NET.me2=true;$('again').disabled=true;$('nx').textContent=`等待${rn()}按「再來一場」…`;say2({e:'again'});if(NET.op2)rematch()};$('home').onclick=$('quit').onclick=()=>{if(NET.on)leaveNet();menu();demo()};
 $('resume').onclick=()=>pause(false);$('pause').onclick=()=>pause(true);
 $('keys').onclick=$('keys2').onclick=()=>show('set');$('done').onclick=()=>show(G.bot?'menu':'pz');$('reset').onclick=()=>{sv.map={...DEF};save();labels()};
 const ms=()=>{$('snd').textContent=$('snd2').textContent=sv.mute?'音效關':'音效開'};for(const i of['snd','snd2'])$(i).onclick=()=>{sv.mute=!sv.mute;save();ms();$(i).blur()};
@@ -585,7 +593,7 @@ function card(d){
 // Firebase 專案設定：這是公開值，誰能讀寫由 database.rules.json 控管
 const FB={apiKey:'AIzaSyCC1YT_EPzwVuYkhun-lXTCxISrAtoynoY',authDomain:'pp-tennis.firebaseapp.com',databaseURL:'https://pp-tennis-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'pp-tennis',appId:'1:1016940846411:web:4f5b5a4f58890195b19cce'};
 const NETO={n:'好友',s:'好友',q:1.4},NETLV={net:true,v:7.7,err:0,pow:1,re:0,aim:0};
-const NET={on:false,L:null,role:'',code:'',rtt:.2,rate:1,rs:null,q:[],hold:'',rp:false,off:false,gone:false,me2:false,op2:false,rival:'girl',lastC:0,lastAt:0,seen:0};
+const NET={on:false,L:null,role:'',code:'',rtt:.2,rate:1,rs:null,q:[],hold:'',rp:false,off:false,gone:false,me2:false,op2:false,rival:'girl',rname:'',lastC:0,lastAt:0,seen:0};
 const n3=v=>Math.round(v*1e4)/1e4,flipS=t=>String(t).split('：').reverse().join('：');
 const SLOTS=30,FULL2='目前已有 '+SLOTS+' 場對戰進行中，請稍後再試。'; // 同時對戰上限，資料庫規則也會擋
 const ABC='23456789ABCDEFGHJKMNPQRSTUVWXYZ',newCode=()=>Array.from(crypto.getRandomValues(new Uint32Array(6)),v=>ABC[v%ABC.length]).join('');
@@ -631,7 +639,7 @@ $('flx').onclick=()=>{$('fl').hidden=true;$('nmk').focus()};
 function netView(v){$('nA').hidden=v!=='a';$('nB').hidden=v!=='b'}
 function openNet(code){
   show('net');netView('a');netMsg('');$('nwho').innerHTML=YOU.map((o,i)=>`<button id="nw${i}" aria-pressed="${i===+sv.who}"><img src="${ART[YK[i]]}" alt="">${o}</button>`).join('');
-  YOU.forEach((o,i)=>$('nw'+i).onclick=()=>{sv.who=i;save();openNet($('nc').value);$('nw'+i).focus()});
+  YOU.forEach((o,i)=>$('nw'+i).onclick=()=>{sv.who=i;save();openNet($('nc').value);$('nw'+i).focus()});$('nmy').value=nm(+sv.who);
   $('nf').textContent='賽制：'+MODES[sv.mode].n+(+sv.mode===2?`，先達 ${RACE[sv.race]} 分`:'')+'（由建立房間的人決定，可回選單更改）';
   if(code)$('nc').value=code;
   if(window.claude){netMsg('連線對戰請到線上版玩：learfocus.github.io/tennis');$('nmk').disabled=$('ngo').disabled=true}
@@ -640,18 +648,18 @@ async function link(){NET.L=await(window.__link?window.__link():fbLink());return
 const busy=v=>{$('nmk').disabled=$('ngo').disabled=v};
 async function hostRoom(){
   wake();busy(true);netMsg('建立房間中…');
-  try{const L=await link();NET.code=await L.create();NET.role='h';await L.start(CB);keep({c:NET.code,t:Date.now()});$('nk').textContent=NET.code;netView('b');netMsg('');clearTimeout(NET.w);NET.w=setTimeout(()=>{if(!NET.on&&NET.L){leaveNet();openNet();netMsg('等了 10 分鐘沒有人加入，房間已關閉。',1)}},6e5)}
+  try{const L=await link();NET.code=await L.create();NET.role='h';await L.start(CB);keep({c:NET.code,t:Date.now()});$('nk').textContent=NET.code;$('nl').textContent=invite();$('nsh').hidden=!(isTouch()&&navigator.share);netView('b');netMsg('');clearTimeout(NET.w);NET.w=setTimeout(()=>{if(!NET.on&&NET.L){leaveNet();openNet();netMsg('等了 10 分鐘沒有人加入，房間已關閉。',1)}},6e5)}
   catch(e){netErr(e)}busy(false);
 }
 async function joinRoom(c,re){
   c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){netMsg('邀請碼是 6 個字',1);return}
   wake();busy(true);netMsg(re?'回到剛才的對戰…':'加入房間中…');
-  try{const L=await link();NET.role=await L.join(c);NET.code=c;await L.start(CB);keep({c,t:Date.now()});L.send({e:'hi',who:sv.who,re:re?1:0});netMsg(re?'等待好友回應…':'已加入，等待開始…')}
+  try{const L=await link();NET.role=await L.join(c);NET.code=c;await L.start(CB);keep({c,t:Date.now()});L.send({e:'hi',who:sv.who,nm:me1(),re:re?1:0});netMsg(re?'等待好友回應…':'已加入，等待開始…')}
   catch(e){netErr(e);if(re)keep(null)}busy(false);
 }
 const invite=()=>location.origin+location.pathname+'#join-'+NET.code;
 const snap=()=>({pt:G.pt,gm:G.gm,sets:G.sets,hist:G.hist,gn:G.gn,srv:G.srv,first:G.first,pid:G.pid});
-function sendGo(sy){NET.L.send({e:'go',who:sv.who,mode:G.netMode,race:G.netRace,first:G.first,sy:sy||null})}
+function sendGo(sy){NET.L.send({e:'go',who:sv.who,nm:me1(),mode:G.netMode,race:G.netRace,first:G.first,sy:sy||null})}
 /* 開始或恢復一場：sy 是對方視角的比分 */
 function netBegin(sy){
   NET.on=true;keep({c:NET.code,t:Date.now()});NET.rs=null;NET.q=[];NET.rp=NET.gone=NET.me2=NET.op2=false;NET.rate=1;NET.seen=performance.now();NET.pz=false;
@@ -662,14 +670,14 @@ function netBegin(sy){
 const CB={
   ev(o){
     NET.seen=performance.now();
-    if(o.e==='hi'){NET.rival=YK[o.who];
+    if(o.e==='hi'){NET.rival=YK[+!!+o.who];NET.rname=tidy(o.nm);
       if(NET.on&&G.st!=='end'){sendGo(snap());G.pid++;G.flt=0;NET.q=[];NET.rp=false;newPoint();hold()}
       else if(!NET.on&&NET.role==='h'){G.netMode=+sv.mode;G.netRace=+sv.race;G.first=0;sendGo();netBegin()}return}
-    if(o.e==='go'){NET.rival=YK[o.who];G.netMode=o.mode;G.netRace=o.race;G.first=o.sy?1-o.sy.first:1-o.first;const s=o.sy;if(s)s.pid++;netBegin(s);return}
+    if(o.e==='go'){NET.rival=YK[+!!+o.who];NET.rname=tidy(o.nm);G.netMode=o.mode;G.netRace=o.race;G.first=o.sy?1-o.sy.first:1-o.first;const s=o.sy;if(s)s.pid++;netBegin(s);return}
     if(!NET.on)return;
-    if(o.e==='bye'){NET.gone=true;keep(null);if(G.st==='end'){$('nx').textContent='好友離開了。';$('again').disabled=true}else hold();return}
+    if(o.e==='bye'){NET.gone=true;keep(null);if(G.st==='end'){$('nx').textContent=rn()+'離開了。';$('again').disabled=true}else hold();return}
     if(o.e==='pz'){NET.rp=!!o.v;hold();return}
-    if(o.e==='again'){NET.op2=true;if(NET.me2)rematch();else $('nx').textContent='好友想再來一場！';return}
+    if(o.e==='again'){NET.op2=true;if(NET.me2)rematch();else $('nx').textContent=rn()+'想再來一場！';return}
     if(o.e==='rs'){if(G.st!=='end'){sendGo(snap());G.pid++;G.flt=0;NET.q=[];newPoint()}return}
     o.at=performance.now();NET.q.push(o);
   },
@@ -683,8 +691,8 @@ function rematch(){if(NET.role!=='h')return;G.first=1-G.first;sendGo();netBegin(
 /* 需要等人時蓋上提示，遊戲停在原地 */
 function hold(){
   let t='';if(NET.on&&G.st!=='end'){
-    if(NET.gone)t='好友離開了對戰';else if(NET.cut)t='網路斷線了，正在重新連線…';else if(NET.off)t='好友斷線了，等他回來…';else if(NET.rp)t='好友暫停中…';
-    NET.hold=t?'stop':performance.now()-NET.seen>3500?'wait':'';if(NET.hold==='wait')t='等待好友回應…'}
+    if(NET.gone)t=rn()+'離開了對戰';else if(NET.cut)t='網路斷線了，正在重新連線…';else if(NET.off)t=rn()+'斷線了，正在等待重新連線…';else if(NET.rp)t=rn()+'暫停中…';
+    NET.hold=t?'stop':performance.now()-NET.seen>3500?'wait':'';if(NET.hold==='wait')t=`等待${rn()}回應…`}
   else NET.hold='';
   $('hold').hidden=!t;$('ht').textContent=t;
 }
@@ -729,7 +737,15 @@ setInterval(()=>{
 
 $('fr').onclick=()=>openNet();$('nmk').onclick=hostRoom;$('ngo').onclick=()=>joinRoom($('nc').value);$('nc').onkeydown=e=>{if(e.key==='Enter')joinRoom($('nc').value)};
 $('nbk').onclick=()=>{leaveNet();menu();demo()};$('hx').onclick=()=>{leaveNet();menu();demo()};
-$('ncp').onclick=async()=>{const u=invite(),b=$('ncp');try{if(isTouch()&&navigator.share){await navigator.share({title:'怦怦網球',text:'來跟我打一場網球！邀請碼 '+NET.code,url:u});return}await navigator.clipboard.writeText(u);b.textContent='已複製連結'}catch(e){if(e?.name!=='AbortError')netMsg(u)}setTimeout(()=>b.textContent='傳送邀請連結',2000)};
+const nameBox=(id,who)=>{const b=$(id);b.onfocus=()=>b.select();b.oninput=()=>{sv.nm[who()]=b.value;save()};b.onblur=()=>{sv.nm[who()]=nm(who());save();b.value=nm(who())};b.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)b.blur()}};
+nameBox('nm0',()=>0);nameBox('nm1',()=>1);nameBox('nmy',()=>+sv.who);
+const info=()=>'遊戲連結：'+invite()+'\n邀請碼：'+NET.code;
+async function copy(id,t){
+  const b=$(id);b.dataset.t??=b.textContent;let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;user-select:text;-webkit-user-select:text';document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch(e){ok=false}a.remove()}
+  b.textContent=ok?'已複製':b.dataset.t;netMsg(ok?'':'這個瀏覽器不能自動複製，請長按上面的文字選取',!ok);clearTimeout(b.tm);b.tm=setTimeout(()=>b.textContent=b.dataset.t,2000)}
+$('cpl').onclick=()=>copy('cpl',invite());$('cpk').onclick=()=>copy('cpk',NET.code);$('ncp').onclick=()=>copy('ncp',info());
+$('nsh').onclick=()=>navigator.share({title:'怦怦網球',text:info()}).catch(()=>{});
 
 /* ---------- 畫面 ---------- */
 const cv=$('cv'),c=cv.getContext('2d'),bg=document.createElement('canvas');let W,H,F,CH,HOR,CX,dpr,rot=false,full=false,fsT=0;
@@ -974,7 +990,7 @@ function draw(dt){
   const b=G.ball;
   if(!G.bot&&(G.st==='serve'||G.st==='toss')&&G.server===G.me){const a=pj(0,0),x=G.box*HW;c.globalAlpha=.3;poly(c,[a,pj(x,0),pj(x,SV),pj(0,SV)],'#fff');c.globalAlpha=1}
   // 來球落點：落地前顯示預測位置，外圈縮到中心時落地
-  if(!G.bot&&G.st==='rally'&&b.by===1&&b.n===0){const q=landing();if(q&&q.y<0){const[x,y,u]=pj(q.x,q.y),r=.42+q.t*1.3;c.lineWidth=3;c.strokeStyle='#40203f';const pl=G.dbl&&(G.cl?G.cl===G.pal:b.serve&&G.rcv===G.pal);if(pl){c.font='16px Huninn,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeText('隊友',x,y+u*.5+20);c.fillStyle='#fff';c.fillText('隊友',x,y+u*.5+20);c.lineWidth=3}c.fillStyle=pl?'#ff9ab0':'#e9f24d';c.beginPath();c.ellipse(x,y,u*.42,u*.21,0,0,7);c.fill();c.stroke();c.strokeStyle='#fff';c.beginPath();c.ellipse(x,y,u*r,u*r*.5,0,0,7);c.stroke()}}
+  if(!G.bot&&G.st==='rally'&&b.by===1&&b.n===0){const q=landing();if(q&&q.y<0){const[x,y,u]=pj(q.x,q.y),r=.42+q.t*1.3;c.lineWidth=3;c.strokeStyle='#40203f';const pl=G.dbl&&(G.cl?G.cl===G.pal:b.serve&&G.rcv===G.pal);if(pl){c.font='16px Huninn,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeText(pal1(),x,y+u*.5+20);c.fillStyle='#fff';c.fillText(pal1(),x,y+u*.5+20);c.lineWidth=3}c.fillStyle=pl?'#ff9ab0':'#e9f24d';c.beginPath();c.ellipse(x,y,u*.42,u*.21,0,0,7);c.fill();c.stroke();c.strokeStyle='#fff';c.beginPath();c.ellipse(x,y,u*r,u*r*.5,0,0,7);c.stroke()}}
   const Z=[...G.ps.map(p=>[p.y,()=>actor(p)]),[0,net]];if(b)Z.push([b.y,drawBall]);Z.sort((a,b)=>b[0]-a[0]).forEach(z=>z[1]());mood(dt);
   const hi=G.hitAt;if(hi&&hi.t<.2){hi.t+=dt;const[x,y,u]=pj(hi.x,hi.y,hi.z),k=hi.t/.2,R=u*(.35+k*(.7+hi.p));c.globalAlpha=1-k;c.lineCap='round';c.strokeStyle='#fff';c.lineWidth=5*(1-k)+1;c.beginPath();c.arc(x,y,R*.6,0,7);c.stroke();
     c.strokeStyle=hi.c;for(let i=0;i<8;i++){const a=i*.785+.3;c.beginPath();c.moveTo(x+Math.cos(a)*R*.75,y+Math.sin(a)*R*.75);c.lineTo(x+Math.cos(a)*R*1.25,y+Math.sin(a)*R*1.25);c.stroke()}c.globalAlpha=1}
@@ -992,7 +1008,7 @@ function loop(n){
   else if(!G.paused){acc+=dt;while(acc>=1/120){step(1/120);acc-=1/120}if(G.ball&&!G.ball.toss&&!G.ball.dead){G.trail.push([G.ball.x,G.ball.y,G.ball.z]);if(G.trail.length>16)G.trail.shift()}}
   draw(G.paused?0:dt);requestAnimationFrame(loop);
 }
-addEventListener('resize',fit);
+const typing=()=>document.activeElement?.matches('input');addEventListener('resize',()=>{if(!typing())fit()});addEventListener('focusout',()=>setTimeout(()=>{if(!typing())fit()},300));
 function boot(d){
   labels();ms();menu();demo();
   { const h=location.hash.match(/^#join-([A-Z0-9]{6})$/i);let o=null;try{o=JSON.parse(sessionStorage.getItem('pp-room')||'null')}catch(e){}
