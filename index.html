@@ -91,7 +91,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 #mn,#on{max-width:8.5em;overflow:hidden;text-overflow:ellipsis}.nar #mn,.nar #on{max-width:6.5em}button:disabled{opacity:.5;cursor:default}
 #duo{display:flex;align-items:flex-end;gap:4px}#duo img{height:88px}#duo img+img{height:82px}
 .row{display:flex;gap:10px;margin-top:18px}.row button{flex:1;background:#ffdfe2;padding:0 12px}.row .go{flex:2;background:var(--ball);font-size:21px;min-height:56px;box-shadow:0 4px 0 #a9b11f}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hd button{background:#ffdfe2;padding:0 14px;flex:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hb{display:flex;gap:8px;flex:none}.nar h1{font-size:34px;white-space:nowrap}.nar .hb{gap:6px}.nar .hb button{padding:0 9px;font-size:15px}.hd button{background:#ffdfe2;padding:0 14px;flex:none}
 .short #hud{top:6px}
 .short .sheet{padding:10px}.short .card{width:min(740px,100%);padding:14px 20px;border-radius:20px}.short h1{font-size:34px}.short .row{margin-top:12px}.short fieldset{margin-top:6px}
 .short #menu .card{display:grid;grid-template-columns:3fr 2fr;column-gap:18px}.short #menu .hd,.short #menu .row,.short #menu .card>p{grid-column:1/-1}.short #menu .card>p{margin:2px 0}.short #menu .how{margin-top:8px}
@@ -106,7 +106,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:18px 0 0}#stats dt{font-size:14px}#stats dd{margin:0;font-size:25px;line-height:1.15}
 </style>
 <div class="sheet" id="menu"><div class="card">
-  <div class="hd"><h1>怦怦網球</h1><button class="fsb" id="fs1">全螢幕</button></div><p>兩個人，一顆球，一起贏下這場。</p>
+  <div class="hd"><h1>怦怦網球</h1><div class="hb"><button id="bg1">音樂關</button><button class="fsb" id="fs1">全螢幕</button></div></div><p>兩個人，一顆球，一起贏下這場。</p>
   <fieldset id="yf"><legend>你的角色與名字</legend><div class="opt pic" id="yous"></div><div class="nms"><input id="nm0" class="nmi" maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="男生的名字"><input id="nm1" class="nmi" maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="女生的名字"></div></fieldset>
   <fieldset><legend>模式</legend><div class="opt" id="dbls"></div></fieldset>
   <button id="fr">和好友連線對戰</button>
@@ -150,7 +150,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 </div></div>
 <div class="sheet" id="pz" hidden><div class="card">
   <h2>暫停中</h2><div class="row"><button class="go" id="resume">繼續</button></div>
-  <div class="row"><button class="fsb" id="fs2">全螢幕</button><button id="snd2">音效開</button></div>
+  <div class="row"><button class="fsb" id="fs2">全螢幕</button><button id="bg2">音樂關</button><button id="snd2">音效開</button></div>
   <div class="row"><button id="keys2">玩法與按鍵</button><button id="quit">結束比賽</button></div>
 </div></div>
 <div class="sheet" id="end" hidden><div class="card">
@@ -186,7 +186,7 @@ const YOU=['男生','女生'],YK=['boy','girl'],LV=['弱','普通','強','魔王
 const BOT={v:6.4,err:.07,pow:.95,re:.2,aim:.6};
 
 const NM0=['左耳','小葵'];
-let sv={nm:[...NM0],map:{...DEF},opp:0,mode:0,who:0,dbl:0,pal:1,mix:0,op2:1,race:1,mute:false,best:{}};
+let sv={nm:[...NM0],map:{...DEF},opp:0,mode:0,who:0,dbl:0,pal:1,mix:0,op2:1,race:1,mute:false,bgm:false,best:{}};
 try{const o=JSON.parse(localStorage.getItem('pp-tennis')||'{}');sv={...sv,...o,map:{...DEF,...o.map},nm:Array.isArray(o.nm)?o.nm:[...NM0]}}catch(e){}
 // 名字最多 8 個字；對方傳來的名字也走同一道清理
 const tidy=v=>Array.from(String(v??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,'').trim()).slice(0,8).join('');
@@ -209,6 +209,16 @@ function impact(b,k,pow){
 }
 const tune=a=>a.forEach((f,i)=>setTimeout(()=>snd(f,.2,'triangle',.14),i*110));
 function wake(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+
+/* 背景音樂：預設關閉，打開才下載。音量已壓在檔案裡，因為 iPhone 不能用程式調音量 */
+let mus=null;
+const bgT=t=>{for(const i of['bg1','bg2'])$(i).textContent=t||(sv.bgm?'音樂開':'音樂關')};
+function bgPlay(){
+  if(!sv.bgm||document.hidden)return;
+  if(!mus){mus=new Audio('bgm.mp3');mus.loop=true;mus.onplaying=()=>bgT();mus.onerror=()=>{mus=null;if(sv.bgm)bgT('音樂載入失敗')};bgT('載入中…')}
+  if(mus.paused)mus.play().catch(e=>{if(e?.name==='NotAllowedError')bgT()});      // 還沒點過畫面時瀏覽器不給播，下次點擊會再試
+}
+const bgStop=()=>mus?.pause();
 
 /* ---------- 狀態 ---------- */
 // t:隊伍 0 我方(近端) 1 對手(遠端)；lv:電腦能力，真人為 null
@@ -524,7 +534,7 @@ function menu(){
   }
   const b=sv.best[bk()];$('best').textContent=b?`最佳成績 ${b.s} 分，評級 ${b.g}`:'這個組合還沒有紀錄，來創第一筆吧。';
 }
-function show(id){for(const s of['menu','set','pz','end','net'])$(s).hidden=s!==id;$('pv').hidden=true;const play=!G.bot;$('hud').hidden=!play;$('ctl').hidden=!play||!!id}
+function show(id){for(const s of['menu','set','pz','end','net'])$(s).hidden=s!==id;$('pv').hidden=true;const play=!G.bot;$('hud').hidden=!play;G.paused&&play?bgStop():bgPlay();$('ctl').hidden=!play||!!id}
 function fresh(){G.pt=[0,0];G.gm=[0,0];G.sets=[0,0];G.hist=[];G.srv=G.first||0;G.pid=0;G.streak=0;G.fx=[];G.started=false;G.gameWon=-1;G.paused=false;G.stats=zero();G.gn=0;G.emo=null;lineup()}
 function demo(){G.bot=true;G.mode=0;G.o=OP[sv.opp];G.o2=foe2();G.dbl=+sv.dbl;fresh();say('','');newPoint();show('menu');fit()}
 function begin(){wake();G.bot=false;G.o=OP[sv.opp];G.o2=foe2();G.first=0;G.dbl=+sv.dbl;G.mode=sv.mode;fresh();show(null);fit();newPoint();document.activeElement?.blur()}
@@ -549,7 +559,10 @@ function finish(w){
 $('start').onclick=begin;$('again').onclick=()=>{if(!NET.on)return begin();NET.me2=true;$('again').disabled=true;$('nx').textContent=`等待${rn()}按「再來一場」…`;say2({e:'again'});if(NET.op2)rematch()};$('home').onclick=$('quit').onclick=()=>{if(NET.on)leaveNet();menu();demo()};
 $('resume').onclick=()=>pause(false);$('pause').onclick=()=>pause(true);
 $('keys').onclick=$('keys2').onclick=()=>show('set');$('done').onclick=()=>show(G.bot?'menu':'pz');$('reset').onclick=()=>{sv.map={...DEF};save();labels()};
-const ms=()=>{$('snd').textContent=$('snd2').textContent=sv.mute?'音效關':'音效開'};for(const i of['snd','snd2'])$(i).onclick=()=>{sv.mute=!sv.mute;save();ms();$(i).blur()};
+for(const i of['bg1','bg2'])$(i).onclick=e=>{e.stopPropagation();sv.bgm=!sv.bgm;save();bgT();sv.bgm?bgPlay():bgStop();$(i).blur()};
+for(const n of['pointerup','keydown'])addEventListener(n,e=>{if(!(G.paused&&!G.bot)&&!e.target.closest?.('#bg1,#bg2'))bgPlay()});
+document.addEventListener('visibilitychange',()=>document.hidden?bgStop():G.paused&&!G.bot||bgPlay());
+const ms=()=>{bgT();$('snd').textContent=$('snd2').textContent=sv.mute?'音效關':'音效開'};for(const i of['snd','snd2'])$(i).onclick=()=>{sv.mute=!sv.mute;save();ms();$(i).blur()};
 /* 成績圖：先在結束畫面備好，按下時直接存成 PNG */
 let dls=null;if(window.claude?.use)window.claude.use('downloads').then(d=>dls=d,()=>{});
 $('shot').onclick=async()=>{

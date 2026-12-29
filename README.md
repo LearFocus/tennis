@@ -9,4 +9,4 @@
 - 電腦用 W A S D 移動、方向鍵擊球；手機用搖桿和四顆擊球鍵
 - 好友連線：建立房間後把邀請碼傳給好友，一對一單打，最多同時 30 場
 
-遊戲都在 `index.html`。好友連線使用 Firebase Realtime Database，規則在 `database.rules.json`；單機模式不需要連線。
+遊戲都在 `index.html`。好友連線使用 Firebase Realtime Database，規則在 `database.rules.json`；單機模式不需要連線。背景音樂是 `bgm.mp3`《決勝分前・迎戰》，預設關閉，打開才下載。
