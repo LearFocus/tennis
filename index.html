@@ -614,7 +614,7 @@ async function fbLink(){
     async create(){for(let i=0;i<4;i++){base='rooms/'+newCode();await claim1();try{await lim(D.set(D.ref(db,base),{host:uid,n,t:D.serverTimestamp()}));me='h';return base.slice(6)}catch(e){if(e?.busy)throw e;if(i===3){D.remove(slot()).catch(()=>{});throw{m:'建立房間失敗，請稍後再試'}}}}},
     async join(c){
       base='rooms/'+c;const r=(await lim(D.get(D.ref(db,base)))).val();if(!r)throw{m:'找不到這個房間，請確認邀請碼'};
-      if(r.host===uid){me='h';n=r.n}else if(r.guest===uid)me='g';else if(r.guest)throw{m:'這個房間已經有兩個人了'};else{try{await lim(D.set(at('guest'),uid))}catch(e){if(e?.busy)throw e;throw{m:'房間剛被別人加入了'}}me='g'}
+      this.solo=!r.guest;if(r.host===uid){me='h';n=r.n}else if(r.guest===uid)me='g';else if(r.guest)throw{m:'這個房間已經有兩個人了'};else{try{await lim(D.set(at('guest'),uid))}catch(e){if(e?.busy)throw e;throw{m:'房間剛被別人加入了'}}me='g'}
       return me},
     async start(cb){
       const o=me==='h'?'g':'h',l=at('e/'+o);let last=null;(await D.get(D.query(l,D.limitToLast(1)))).forEach(s=>{last=s.key});
@@ -646,15 +646,17 @@ function openNet(code){
 }
 async function link(){NET.L=await(window.__link?window.__link():fbLink());return NET.L}
 const busy=v=>{$('nmk').disabled=$('ngo').disabled=v};
+// 等人畫面；房主重新載入網頁後也會回到這裡
+function waitRoom(){$('nk').textContent=NET.code;$('nl').textContent=invite();$('nsh').hidden=!(isTouch()&&navigator.share);netView('b');netMsg('');clearTimeout(NET.w);NET.w=setTimeout(()=>{if(!NET.on&&NET.L){leaveNet();openNet();netMsg('等了 10 分鐘沒有人加入，房間已關閉。',1)}},6e5)}
 async function hostRoom(){
   wake();busy(true);netMsg('建立房間中…');
-  try{const L=await link();NET.code=await L.create();NET.role='h';await L.start(CB);keep({c:NET.code,t:Date.now()});$('nk').textContent=NET.code;$('nl').textContent=invite();$('nsh').hidden=!(isTouch()&&navigator.share);netView('b');netMsg('');clearTimeout(NET.w);NET.w=setTimeout(()=>{if(!NET.on&&NET.L){leaveNet();openNet();netMsg('等了 10 分鐘沒有人加入，房間已關閉。',1)}},6e5)}
+  try{const L=await link();NET.code=await L.create();NET.role='h';await L.start(CB);keep({c:NET.code,t:Date.now()});waitRoom()}
   catch(e){netErr(e)}busy(false);
 }
 async function joinRoom(c,re){
   c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){netMsg('邀請碼是 6 個字',1);return}
   wake();busy(true);netMsg(re?'回到剛才的對戰…':'加入房間中…');
-  try{const L=await link();NET.role=await L.join(c);NET.code=c;await L.start(CB);keep({c,t:Date.now()});L.send({e:'hi',who:sv.who,nm:me1(),re:re?1:0});netMsg(re?'等待好友回應…':'已加入，等待開始…')}
+  try{const L=await link();NET.role=await L.join(c);NET.code=c;await L.start(CB);keep({c,t:Date.now()});L.send({e:'hi',who:sv.who,nm:me1(),re:re?1:0});if(NET.role==='h'&&L.solo)waitRoom();else netMsg(re?'等待好友回應…':'已加入，等待開始…')}
   catch(e){netErr(e);if(re)keep(null)}busy(false);
 }
 const invite=()=>location.origin+location.pathname+'#join-'+NET.code;
@@ -672,7 +674,7 @@ const CB={
     NET.seen=performance.now();
     if(o.e==='hi'){NET.rival=YK[+!!+o.who];NET.rname=tidy(o.nm);
       if(NET.on&&G.st!=='end'){sendGo(snap());G.pid++;G.flt=0;NET.q=[];NET.rp=false;newPoint();hold()}
-      else if(!NET.on&&NET.role==='h'){G.netMode=+sv.mode;G.netRace=+sv.race;G.first=0;sendGo();netBegin()}return}
+      else if(!NET.on&&NET.role==='h'){G.netMode=+sv.mode;G.netRace=+sv.race;G.first=0;sendGo();netBegin()}else if(!NET.on)NET.L.send({e:'hi',who:sv.who,nm:me1()});return}
     if(o.e==='go'){NET.rival=YK[+!!+o.who];NET.rname=tidy(o.nm);G.netMode=o.mode;G.netRace=o.race;G.first=o.sy?1-o.sy.first:1-o.first;const s=o.sy;if(s)s.pid++;netBegin(s);return}
     if(!NET.on)return;
     if(o.e==='bye'){NET.gone=true;keep(null);if(G.st==='end'){$('nx').textContent=rn()+'離開了。';$('again').disabled=true}else hold();return}
