@@ -539,7 +539,7 @@ function fresh(){G.pt=[0,0];G.gm=[0,0];G.sets=[0,0];G.hist=[];G.srv=G.first||0;G
 function demo(){G.bot=true;G.mode=0;G.o=OP[sv.opp];G.o2=foe2();G.dbl=+sv.dbl;fresh();say('','');newPoint();show('menu');fit()}
 function begin(){wake();G.bot=false;G.o=OP[sv.opp];G.o2=foe2();G.first=0;G.dbl=+sv.dbl;G.mode=sv.mode;fresh();show(null);fit();newPoint();document.activeElement?.blur()}
 function pause(v){if(G.bot||G.st==='end'||!$('set').hidden)return;G.paused=v;if(NET.on&&NET.pz!==v){NET.pz=v;say2({e:'pz',v:v?1:0})}show(v?'pz':null);if(NET.on)hold();if(v)$('resume').focus();else document.activeElement?.blur()}
-const TT={S:'場上的心動製造機',A:'準時赴約的模範戀人',B:'努力追球的小可愛',C:'又睡過頭的遲到大王'};
+const TT={S:'場上的心動製造機',A:'讓對手頭痛的模範戀人',B:'努力追球的小可愛',C:'還需要多多鍛鍊'};
 function finish(w){
   const s=G.stats,tot=s.pts[0]+s.pts[1],won=w===0;G.st='end';say('','');
   const r=(won?45:0)+30*s.pts[0]/tot+15*(s.hits?s.perf/s.hits:0)+10*((s.win+s.ace)/Math.max(1,s.win+s.ace+s.err+s.df));
