@@ -84,6 +84,9 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 .nar #opps{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#mixs{margin-bottom:8px}.short #of,.short #mf,.short #rf{grid-column:1/-1}#races button{font-size:20px}
 #yous img{display:block;height:104px;margin:0 auto 4px}#yous #yous1 img{height:97px;margin-top:7px}
 #menu .row{position:sticky;bottom:-16px;background:var(--paper);padding-block:8px 24px;margin-top:10px;z-index:1}
+#nwho img{display:block;height:96px;margin:0 auto 4px}#nwho #nw1 img{height:90px;margin-top:6px}.short #nwho img{height:62px}.short #nwho #nw1 img{height:58px;margin-top:4px}
+#fr{width:100%;margin-top:12px;background:#d9c2fb;font-size:17px}.short #fr{grid-column:1/-1;margin-top:8px}
+.jn{display:flex;gap:8px}.jn input{flex:1;font:24px/1 Huninn,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;border:3px solid #ffdfe2;border-radius:14px;background:#fff;color:var(--ink);height:52px;-webkit-user-select:auto;user-select:auto}.jn button{background:var(--ball);padding:0 22px;font-size:18px}#nk{font-size:clamp(44px,13vw,68px);letter-spacing:.1em;text-align:center;color:var(--deep);line-height:1.2;margin:10px 0;-webkit-user-select:all;user-select:all}button:disabled{opacity:.5;cursor:default}
 #duo{display:flex;align-items:flex-end;gap:4px}#duo img{height:88px}#duo img+img{height:82px}
 .row{display:flex;gap:10px;margin-top:18px}.row button{flex:1;background:#ffdfe2;padding:0 12px}.row .go{flex:2;background:var(--ball);font-size:21px;min-height:56px;box-shadow:0 4px 0 #a9b11f}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hd button{background:#ffdfe2;padding:0 14px;flex:none}
@@ -104,6 +107,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
   <div class="hd"><h1>怦怦網球</h1><button class="fsb" id="fs1">全螢幕</button></div><p>兩個人，一顆球，一起贏下這場。</p>
   <fieldset id="yf"><legend>你的角色</legend><div class="opt pic" id="yous"></div></fieldset>
   <fieldset><legend>模式</legend><div class="opt" id="dbls"></div></fieldset>
+  <button id="fr">和好友連線對戰</button>
   <fieldset id="pf"><legend>隊友強度</legend><div class="opt" id="pals"></div></fieldset>
   <fieldset id="of"><legend id="ol">對手</legend><div class="opt" id="mixs"></div><div class="opt" id="opps"></div></fieldset>
   <fieldset id="mf"><legend>賽制</legend><div class="opt" id="modes"></div></fieldset>
@@ -111,6 +115,20 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
   <div class="row"><button class="go" id="start">開始比賽</button><button id="keys">玩法與按鍵</button></div>
   <p class="how" id="best"></p>
 </div></div>
+<div class="sheet" id="net" hidden><div class="card">
+  <h2>和好友連線對戰</h2>
+  <div id="nA">
+    <fieldset><legend>你的角色</legend><div class="opt pic" id="nwho"></div></fieldset>
+    <p class="how" id="nf"></p>
+    <div class="row"><button class="go" id="nmk">建立房間</button></div>
+    <fieldset><legend>或輸入好友給你的邀請碼</legend><div class="jn"><input id="nc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="邀請碼" placeholder="6 個字"><button id="ngo">加入</button></div></fieldset>
+  </div>
+  <div id="nB" hidden><p>把邀請碼傳給好友，他加入後就會自動開始。</p><div id="nk"></div><div class="row"><button class="go" id="ncp">傳送邀請連結</button></div><p class="how">等待好友加入…</p></div>
+  <p class="how" id="nm" role="status"></p>
+  <div class="row"><button id="nbk">返回選單</button></div>
+</div></div>
+<div class="sheet" id="fl" hidden role="alertdialog" aria-labelledby="fl1"><div class="card" style="text-align:center"><h2 id="fl1">場地已滿</h2><p id="fl2"></p><div class="row"><button class="go" id="flx">知道了</button></div></div></div>
+<div class="sheet" id="hold" hidden><div class="card" style="text-align:center"><h2 id="ht"></h2><div class="row"><button id="hx">離開對戰</button></div></div></div>
 <div class="sheet" id="set" hidden><div class="card">
   <h2>玩法與按鍵</h2>
   <p class="how">電腦用 W A S D 移動、方向鍵擊球；手機用左邊搖桿移動、右邊四顆鍵擊球。也支援手把。按 F 切換全螢幕，手機全螢幕會自動轉成橫向。</p>
@@ -162,7 +180,7 @@ const OP=[
  {n:'吃醋兔',s:'兔',d:'困難・火力強',k:'rabbit',c:'#fff1ee',sh:'#e8455f',v:7,err:.05,pow:1.02,re:.15,aim:.8,q:1.8},
  {n:'夜鷹',s:'鷹',d:'魔王・夜空霸主',k:'hawk',c:'#2a2d42',sh:'#ff9a5c',v:8,err:.035,pow:1.05,re:.12,aim:.9,q:2.2}];
 const MODES=[{n:'一局決勝負',d:'先拿 6 分',w:1},{n:'三戰兩勝',d:'先拿 2 局',w:2},{n:'達陣模式',d:'先達標就贏',w:1}],RACE=[6,7,8,9,10,11];
-const YOU=['男生','女生'],YK=['boy','girl'],LV=['弱','普通','強','魔王'],opn=()=>!G.dbl?G.o.n:G.o2===G.o?G.o.n+'×2':G.o.s+'＆'+G.o2.s;
+const YOU=['男生','女生'],YK=['boy','girl'],LV=['弱','普通','強','魔王'],opn=()=>NET.on?'好友':!G.dbl?G.o.n:G.o2===G.o?G.o.n+'×2':G.o.s+'＆'+G.o2.s;
 const BOT={v:6.4,err:.07,pow:.95,re:.2,aim:.6};
 
 let sv={map:{...DEF},opp:0,mode:0,who:0,dbl:0,pal:1,mix:0,op2:1,race:1,mute:false,best:{}};
@@ -193,6 +211,7 @@ const zero=()=>({pts:[0,0],win:0,ace:0,err:0,df:0,rally:0,hits:0,perf:0,t:0});
 G.stats=zero();
 const SHIRT=['#6fb7e8','#ffd04f','#e8455f','#7bcf8e','#b58cf0','#ff9a5c'];
 function lineup(){
+  if(NET.on){G.T=[[who(0,0,null,YK[sv.who])],[who(1,0,NETLV,NET.rival)]];G.ps=[...G.T[0],...G.T[1]];G.me=G.T[0][0];G.op=G.T[1][0];G.pal=null;return}
   const o=G.o,him=sv.who?'girl':'boy',her=sv.who?'boy':'girl',alt=SHIRT.filter(c=>c!==o.sh)[rnd(5)|0];
   G.T=[[who(0,0,G.bot?BOT:null,him)],[who(1,0,o,o)]];
   if(G.dbl){G.T[0].push(who(0,1,OP[sv.pal],her));const o2=G.o2;G.T[1].push(who(1,1,o2,o2!==o?o2:{...o,sh:alt}))}
@@ -206,9 +225,10 @@ const foe2=()=>OP[sv.dbl&&+sv.mix&&sv.op2!==sv.opp?sv.op2:sv.opp];
 const spend=(p,c)=>{p.st=Math.max(0,p.st-c*DRAIN*(G.st==='rally'&&G.ball?.hot&&p===G.rcv&&G.ball.by!==p.t?HOT.drain:1))};
 const fill=(p,c)=>{p.st=Math.min(100,p.st+c)};
 
-const goal=()=>G.mode===2&&!G.bot?RACE[sv.race]:0;
+const goal=()=>G.mode===2&&!G.bot?RACE[NET.on?G.netRace:sv.race]:0;
 function newPoint(second){
-  if(goal()){G.gn=(G.pt[0]+G.pt[1])>>1;G.srv=G.gn%2}
+  if(goal()){G.gn=(G.pt[0]+G.pt[1])>>1;G.srv=(G.gn+(G.first||0))%2}
+  G.pid=(G.pid||0)+1;NET.rs=null;G.off=null;
   const s=G.srv,deuce=(G.pt[0]+G.pt[1])%2===0,sgn=deuce?1:-1,D=dir(s);
   if(!second){G.flt=0;if(G.started){for(const p of G.ps)fill(p,28);if(G.streak>=2&&!G.bot){for(const p of G.T[0])fill(p,10);if(!G.dbl)G.heart=1.4}}G.started=true}
   // 雙打：兩隊輪流發球，隊內再輪流；平分區由 0 號接，占先區由 1 號接
@@ -221,8 +241,9 @@ function newPoint(second){
   G.box=-D*sgn;G.ball=null;G.trail=[];G.rally=0;G.st='serve';G.t=0;
   hud();
   if(!G.bot&&!a.lv)say('',second?'第二發球：按擊球鍵拋球':'按任一擊球鍵拋球');
+  else if(NET.on)say('',second?'好友的第二發球':'好友發球');
 }
-function toss(p,k){G.st='toss';G.t=0;G.tk=k;const D=dir(p.t);G.ball={x:p.x+.25*D,y:p.y+.3*D,z:1.3,vx:0,vy:0,vz:5.8,g:9.8,k,n:0,by:p.t,hit:p,toss:true};say('','')}
+function toss(p,k){G.st='toss';G.t=0;G.tk=k;const D=dir(p.t);G.ball={x:p.x+.25*D,y:p.y+.3*D,z:1.3,vx:0,vy:0,vz:5.8,g:9.8,k,n:0,by:p.t,hit:p,toss:true};say('','');if(p===G.me)say2({e:'toss',k,x:n3(p.x)})}
 function launch(p,k,tx,ty,pow,o={}){
   const b=G.ball,s=SH[k],d=Math.hypot(tx-b.x,ty-b.y);
   let T=k==='lob'&&!o.serve?cl(d/10.5,1.5,2.3):d/(s.v*pow),g=o.serve&&k==='flat'?9.8:s.g,vz,tn=0;
@@ -232,6 +253,7 @@ function launch(p,k,tx,ty,pow,o={}){
   G.trail=[];p.anim=.32;G.rally++;G.cl=null;
   snd(k==='flat'?230:k==='top'?300:k==='slice'?420:340,.12,'triangle',.3,90);
   for(const q of foes(p)){q.plan=null;q.chk=0;q.re=G.t+(q.lv?q.lv.re:0)}
+  if(NET.on&&p===G.me)netHit(p);
 }
 function serveHit(p,q){
   const l=p.lv,hot=!l&&q>=.95,k=G.tk,b=G.ball,D=dir(p.t);let ax=l?(Math.random()<l.aim?(Math.random()<.5?-1:1):0):aim().x;
@@ -374,34 +396,44 @@ function fault(why){
   if(G.flt){award(1-G.srv,'雙發失誤','df');return}
   G.flt=1;G.st='fault';G.t=0;G.ball.dead=true;if(!G.bot)say('發球失誤',why);snd(200,.2,'square',.05)
 }
+/* 判定結果：net 掛網、out 出界、two 第二次落地 */
+function judge(k){
+  const b=G.ball,w=b.by;
+  if(k==='net')b.serve?fault('掛網'):award(1-w,w?(NET.on?'好友掛網':'對手掛網'):'掛網了','err');
+  else if(k==='out')b.serve?fault('出界'):award(1-w,w?(NET.on?'好友打出界':'對手打出界'):'出界了','err');
+  else award(w,b.serve?(w?'被發球直接得分':'ACE！'):w?'沒接到球':'致勝球！',b.serve?'ace':'win');
+}
+/* 連線時由球飛向的那一方判定，另一方等結果 */
+function call(k){if(NET.on){if(G.ball.by===0)return;say2({e:'j',c:k})}judge(k)}
 function rules(b,hit,py){
   const w=b.by,D=dir(w),HX=width();
   if(!b.passed&&py*b.y<=0&&py!==b.y&&b.n===0){
     b.passed=true;
-    if(b.z<.95&&Math.abs(b.x)<6){b.vy*=-.08;b.vx*=.1;b.vz=0;b.y=-D*.12;snd(120,.15,'sine',.2);b.serve?fault('掛網'):award(1-w,w?'對手掛網':'掛網了','err');return}
+    if(b.z<.95&&Math.abs(b.x)<6){b.vy*=-.08;b.vx*=.1;b.vz=0;b.y=-D*.12;b.stuck=true;snd(120,.15,'sine',.2);call('net');return}
   }
-  if(!hit)return;snd(520,.05,'sine',.12,300);G.marks={x:b.x,y:b.y,t:.9};
+  if(!hit||b.stuck)return;if(b.n<4)snd(520,.05,'sine',.12,300);G.marks={x:b.x,y:b.y,t:.9};
   if(b.n===1){
     const Y=b.y*D,ok=b.serve?Y>0&&Y<SV+.06&&b.x*G.box>-.06&&Math.abs(b.x)<HW+.06:Y>0&&Y<BL+.06&&Math.abs(b.x)<HX+.06;
-    if(!ok)b.serve?fault('出界'):award(1-w,w?'對手打出界':'出界了','err');
-  }else if(b.n===2)award(w,b.serve?(w?'被發球直接得分':'ACE！'):w?'沒接到球':'致勝球！',b.serve?'ace':'win');
+    if(!ok)call('out');
+  }else if(b.n===2)call('two');
 }
 function step(dt){
   G.t+=dt;const b=G.ball;
   if(G.st==='menu'||G.st==='end')return;
   if(!G.bot)G.stats.t+=dt;
-  for(const p of G.ps){p.anim=Math.max(0,p.anim-dt);p.joy=Math.max(0,p.joy-dt);if(p.lv&&(G.st==='rally'||G.st==='toss'&&G.server!==p))brain(p,dt)}
+  for(const p of G.ps){p.anim=Math.max(0,p.anim-dt);p.joy=Math.max(0,p.joy-dt);if(p.lv?.net)netMove(p,dt);else if(p.lv&&(G.st==='rally'||G.st==='toss'&&G.server!==p))brain(p,dt)}
   if(!G.bot)mine(dt);
   const sp=G.server;
-  if(G.st==='serve'&&sp.lv&&G.t>1.15)toss(sp,['flat','flat','top','slice'][rnd(4)|0]);
+  if(G.st==='serve'&&sp.lv&&!sp.lv.net&&G.t>1.15)toss(sp,['flat','flat','top','slice'][rnd(4)|0]);
   else if(G.st==='toss'){
     b.vz-=9.8*dt;b.z+=b.vz*dt;
-    if(sp.lv&&G.t>=.62)serveHit(sp,1);
-    else if(b.z<.6){G.st='serve';G.ball=null;G.t=0;say('','沒打到不算失誤，再拋一次')}
+    if(sp.lv?.net){if(b.z<.9){b.z=.9;b.vz=0}}
+    else if(sp.lv&&G.t>=.62)serveHit(sp,1);
+    else if(b.z<.6){G.st='serve';G.ball=null;G.t=0;say2({e:'nt'});say('','沒打到不算失誤，再拋一次')}
   }else if((G.st==='rally'||G.st==='over'||G.st==='fault')&&b){
-    const py=b.y,h=fly(b,dt);
+    const py=b.y,h=fly(b,NET.on&&b.by===0&&G.st==='rally'?dt*NET.rate:dt);
     if(b.dead){if(Math.abs(b.y)>15)b.vy*=-.3,b.y=cl(b.y,-15,15)}else rules(b,h,py);
-    if(G.st==='rally'&&Math.abs(b.y)>24)award(b.n?b.by:1-b.by,b.n?(b.by?'沒接到球':'致勝球！'):'出界',b.n?'win':'err');
+    if(G.st==='rally'&&Math.abs(b.y)>24){if(NET.on&&b.by===0){b.y=24*Math.sign(b.y);b.vx=b.vy=0}else call(b.n?'two':'out')}
   }
   if(G.st==='fault'&&G.t>1.2)newPoint(true);
   if(G.st==='over'&&G.t>1.7){
@@ -468,7 +500,7 @@ function labels(){
   $('map').innerHTML=POS.map(p=>`<select id="m-${p}" class="${sv.map[p]}" aria-label="${PN[p]}">${Object.keys(SH).map(k=>`<option value="${k}"${sv.map[p]===k?' selected':''}>${ARW[p]} ${SH[k].n}</option>`).join('')}</select>`).join('');
   POS.forEach(p=>$('m-'+p).onchange=e=>{const k=e.target.value,o=POS.find(q=>sv.map[q]===k);sv.map[o]=sv.map[p];sv.map[p]=k;save();labels();$('m-'+p).focus()});
 }
-const bk=()=>(sv.dbl?'dbl'+sv.pal+'-':'six-')+(foe2()!==OP[sv.opp]?[sv.opp,sv.op2].sort().join('+'):sv.opp)+'-'+(+sv.mode===2?'r'+RACE[sv.race]:sv.mode);
+const bk=()=>NET.on?'net-'+(G.netMode===2?'r'+RACE[G.netRace]:G.netMode):(sv.dbl?'dbl'+sv.pal+'-':'six-')+(foe2()!==OP[sv.opp]?[sv.opp,sv.op2].sort().join('+'):sv.opp)+'-'+(+sv.mode===2?'r'+RACE[sv.race]:sv.mode);
 function menu(){
   const pick=(id,key,list,html)=>{$(id).innerHTML=list.map((o,i)=>`<button id="${id}${i}" aria-pressed="${i===+sv[key]}">${html(o,i)}</button>`).join('');list.forEach((o,i)=>$(id+i).onclick=()=>{sv[key]=i;save();menu();demo();$(id+i).focus()})};
   pick('yous','who',YOU,(o,i)=>`<img src="${ART[YK[i]]}" alt="">${o}`);
@@ -484,11 +516,11 @@ function menu(){
   }
   const b=sv.best[bk()];$('best').textContent=b?`最佳成績 ${b.s} 分，評級 ${b.g}`:'這個組合還沒有紀錄，來創第一筆吧。';
 }
-function show(id){for(const s of['menu','set','pz','end'])$(s).hidden=s!==id;$('pv').hidden=true;const play=!G.bot;$('hud').hidden=!play;$('ctl').hidden=!play||!!id}
-function fresh(){G.pt=[0,0];G.gm=[0,0];G.sets=[0,0];G.hist=[];G.srv=0;G.streak=0;G.fx=[];G.started=false;G.gameWon=-1;G.paused=false;G.stats=zero();G.gn=0;G.emo=null;lineup()}
+function show(id){for(const s of['menu','set','pz','end','net'])$(s).hidden=s!==id;$('pv').hidden=true;const play=!G.bot;$('hud').hidden=!play;$('ctl').hidden=!play||!!id}
+function fresh(){G.pt=[0,0];G.gm=[0,0];G.sets=[0,0];G.hist=[];G.srv=G.first||0;G.pid=0;G.streak=0;G.fx=[];G.started=false;G.gameWon=-1;G.paused=false;G.stats=zero();G.gn=0;G.emo=null;lineup()}
 function demo(){G.bot=true;G.mode=0;G.o=OP[sv.opp];G.o2=foe2();G.dbl=+sv.dbl;fresh();say('','');newPoint();show('menu');fit()}
-function begin(){wake();G.bot=false;G.o=OP[sv.opp];G.o2=foe2();G.dbl=+sv.dbl;G.mode=sv.mode;fresh();show(null);fit();newPoint();document.activeElement?.blur()}
-function pause(v){if(G.bot||G.st==='end'||!$('set').hidden)return;G.paused=v;show(v?'pz':null);if(v)$('resume').focus();else document.activeElement?.blur()}
+function begin(){wake();G.bot=false;G.o=OP[sv.opp];G.o2=foe2();G.first=0;G.dbl=+sv.dbl;G.mode=sv.mode;fresh();show(null);fit();newPoint();document.activeElement?.blur()}
+function pause(v){if(G.bot||G.st==='end'||!$('set').hidden)return;G.paused=v;if(NET.on&&NET.pz!==v){NET.pz=v;say2({e:'pz',v:v?1:0})}show(v?'pz':null);if(NET.on)hold();if(v)$('resume').focus();else document.activeElement?.blur()}
 const TT={S:'場上的心動製造機',A:'準時赴約的模範戀人',B:'努力追球的小可愛',C:'又睡過頭的遲到大王'};
 function finish(w){
   const s=G.stats,tot=s.pts[0]+s.pts[1],won=w===0;G.st='end';say('','');
@@ -496,17 +528,17 @@ function finish(w){
   const g=r>=84?'S':r>=70?'A':r>=45?'B':'C',nx={A:[84,'S'],B:[70,'A'],C:[45,'B']}[g];
   const sc=Math.round((r*20+s.rally*15+s.win*40+s.ace*60)*(G.o.q+G.o2.q)/2*(G.dbl?[1.15,1,.85,.7][sv.pal]:1)),k=bk(),old=sv.best[k],nb=!old||sc>old.s;
   if(nb){sv.best[k]={s:sc,g};save()}
-  $('et').textContent=won?(G.dbl?'你們贏了！':G.o.k==='hawk'?'魔王夜鷹被你擊敗了！':G.o.k==='rabbit'?'贏了！牠決定不吃醋了':'比賽勝利！'):opn()+'贏了這場';
+  $('et').textContent=won?(NET.on?'你贏了好友！':G.dbl?'你們贏了！':G.o.k==='hawk'?'魔王夜鷹被你擊敗了！':G.o.k==='rabbit'?'贏了！牠決定不吃醋了':'比賽勝利！'):opn()+'贏了這場';
   $('gr').textContent=g;$('sc').textContent=sc+' 分';$('ti').textContent=TT[g];
   $('nx').textContent=(nb?'新紀錄！':`最佳 ${old.s} 分。`)+(nx?` 表現分再 ${Math.max(1,Math.ceil(nx[0]-r))} 分就能升到 ${nx[1]}。`:'');
   const m=Math.floor(s.t/60),D=[['比數',G.mode===1?G.sets.join('：'):G.hist[0]],goal()?['目標','先達 '+goal()+' 分']:['總得點',s.pts.join('：')],['最長來回',s.rally+' 拍'],['完美擊球',(s.hits?Math.round(100*s.perf/s.hits):0)+'%'],['致勝球／ACE',s.win+'／'+s.ace],['失誤',s.err+s.df]];
   $('stats').innerHTML=D.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  G.card={won,g,sc,nb,head:$('et').textContent,ti:TT[g],D:D.concat([['用時',m+' 分 '+Math.round(s.t%60)+' 秒']]),vs:(G.dbl?'雙打':'單打')+'　對手 '+opn()+(G.mode===1?'　'+G.hist.join('、'):goal()?'　達陣 '+goal()+' 分':''),foes:G.T[1].map(p=>p.look),who:sv.who};
+  G.card={won,g,sc,nb,head:$('et').textContent,ti:TT[g],D:D.concat([['用時',m+' 分 '+Math.round(s.t%60)+' 秒']]),vs:(NET.on?'好友連線對戰':(G.dbl?'雙打':'單打')+'　對手 '+opn())+(G.mode===1?'　'+G.hist.join('、'):goal()?'　達陣 '+goal()+' 分':''),foes:G.T[1].map(p=>p.look),who:sv.who,net:NET.on};
   $('shot').textContent='下載成績圖';show('end');$('ctl').hidden=true;tune(won?[523,659,784,1047]:[392,330,262]);$('again').focus();
-  G.png=null;const mk=()=>{const cd=G.card;return new Promise(ok=>card(cd).toBlob(ok,'image/png')).then(b=>{if(cd===G.card)G.png=b;return b})};
+  if(NET.on)keep(null);G.png=null;const mk=()=>{const cd=G.card;return new Promise(ok=>card(cd).toBlob(ok,'image/png')).then(b=>{if(cd===G.card)G.png=b;return b})};
   G.mk=(document.fonts?document.fonts.load('40px Huninn','評級成績').catch(()=>{}):Promise.resolve()).then(mk);
 }
-$('start').onclick=begin;$('again').onclick=begin;$('home').onclick=()=>{menu();demo()};$('quit').onclick=()=>{menu();demo()};
+$('start').onclick=begin;$('again').onclick=()=>{if(!NET.on)return begin();NET.me2=true;$('again').disabled=true;$('nx').textContent='等待好友按「再來一場」…';say2({e:'again'});if(NET.op2)rematch()};$('home').onclick=$('quit').onclick=()=>{if(NET.on)leaveNet();menu();demo()};
 $('resume').onclick=()=>pause(false);$('pause').onclick=()=>pause(true);
 $('keys').onclick=$('keys2').onclick=()=>show('set');$('done').onclick=()=>show(G.bot?'menu':'pz');$('reset').onclick=()=>{sv.map={...DEF};save();labels()};
 const ms=()=>{$('snd').textContent=$('snd2').textContent=sv.mute?'音效關':'音效開'};for(const i of['snd','snd2'])$(i).onclick=()=>{sv.mute=!sv.mute;save();ms();$(i).blur()};
@@ -534,8 +566,8 @@ function card(d){
   f(54,56,92,'怦怦網球','#b5305a');const t=new Date();f(30,W-56,88,t.getFullYear()+'.'+(t.getMonth()+1)+'.'+t.getDate(),'#40203f','right');
   let z=92;g.font=z+'px Huninn,sans-serif';while(g.measureText(d.head).width>W-130&&z>50){z-=4;g.font=z+'px Huninn,sans-serif'}f(z,W/2,206,d.head,'#fff','center',18);
   // 主角在前，對手在後
-  d.foes.forEach((o,i)=>{const x=d.foes.length>1?730+i*200:815;ell(g,x,712,88,24,'#40203f4d');critter(g,x,712,135,o,{noR:1,glad:!d.won,sad:d.won})});
-  const ks=d.who?['girl','boy']:['boy','girl'];ks.forEach((k,i)=>{const m=IMG[k],h=(k==='boy'?1.98:1.84)*196,x=200+i*225;ell(g,x,770,118,30,'#40203f4d');if(m.naturalWidth){const w=h*m.naturalWidth/m.naturalHeight;g.drawImage(m,x-w/2,776-h,w,h)}});
+  d.foes.forEach((o,i)=>{const x=d.foes.length>1?730+i*200:815;ell(g,x,712,88,24,'#40203f4d');if(typeof o==='string'){const m=IMG[o],h=TALL[o]*150;if(m.naturalWidth){const w=h*m.naturalWidth/m.naturalHeight;g.drawImage(m,x-w/2,716-h,w,h)}}else critter(g,x,712,135,o,{noR:1,glad:!d.won,sad:d.won})});
+  const ks=d.net?[YK[d.who]]:d.who?['girl','boy']:['boy','girl'];ks.forEach((k,i)=>{const m=IMG[k],h=(k==='boy'?1.98:1.84)*196,x=200+i*225;ell(g,x,770,118,30,'#40203f4d');if(m.naturalWidth){const w=h*m.naturalWidth/m.naturalHeight;g.drawImage(m,x-w/2,776-h,w,h)}});
   if(d.won)for(const[x,y,q,c1]of[[312,385,40,'#ff3f72'],[262,336,24,'#ff86a6'],[372,330,28,'#ff5d87']]){g.save();g.translate(x,y);g.scale(q,q);g.beginPath();g.moveTo(0,.4);g.bezierCurveTo(-.9,-.2,-.45,-.8,0,-.35);g.bezierCurveTo(.45,-.8,.9,-.2,0,.4);g.fillStyle=c1;g.fill();g.restore()}
   // 成績板
   g.fillStyle='#40203f66';g.beginPath();g.roundRect(48,824,W-96,462,44);g.fill();g.fillStyle='#fff7f2';g.beginPath();g.roundRect(48,812,W-96,462,44);g.fill();
@@ -547,6 +579,157 @@ function card(d){
   if(u)f(30,W/2,1326,'來挑戰我：'+u,'#fff','center');else f(30,W/2,1326,'兩個人，一顆球，一起贏下這場','#fff','center');
   return v;
 }
+
+/* ---------- 好友連線 ---------- */
+/* 沒有共同時鐘，全部靠事件：誰擊球誰算自己的球，球飛向誰就由誰判定，慢的一方只會讓對方多等一下 */
+// Firebase 專案設定：這是公開值，誰能讀寫由 database.rules.json 控管
+const FB={apiKey:'AIzaSyCC1YT_EPzwVuYkhun-lXTCxISrAtoynoY',authDomain:'pp-tennis.firebaseapp.com',databaseURL:'https://pp-tennis-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'pp-tennis',appId:'1:1016940846411:web:4f5b5a4f58890195b19cce'};
+const NETO={n:'好友',s:'好友',q:1.4},NETLV={net:true,v:7.7,err:0,pow:1,re:0,aim:0};
+const NET={on:false,L:null,role:'',code:'',rtt:.2,rate:1,rs:null,q:[],hold:'',rp:false,off:false,gone:false,me2:false,op2:false,rival:'girl',lastC:0,lastAt:0,seen:0};
+const n3=v=>Math.round(v*1e4)/1e4,flipS=t=>String(t).split('：').reverse().join('：');
+const SLOTS=30,FULL2='目前已有 '+SLOTS+' 場對戰進行中，請稍後再試。'; // 同時對戰上限，資料庫規則也會擋
+const ABC='23456789ABCDEFGHJKMNPQRSTUVWXYZ',newCode=()=>Array.from(crypto.getRandomValues(new Uint32Array(6)),v=>ABC[v%ABC.length]).join('');
+async function fbLink(){
+  if(!FB)throw{m:'連線服務還沒設定好'};
+  const u=n=>`https://www.gstatic.com/firebasejs/10.14.1/firebase-${n}.js`,[A,D,U]=await Promise.all([import(u('app')),import(u('database')),import(u('auth'))]);
+  const app=A.getApps()[0]||A.initializeApp(FB),db=D.getDatabase(app),uid=(await U.signInAnonymously(U.getAuth(app))).user.uid;
+  clearTimeout(NET.idle);D.goOnline(db);
+  let base='',me='',n='',beat=0,offs=[];const at=p=>D.ref(db,base+'/'+p),lim=p=>Promise.race([p,new Promise((_,x)=>setTimeout(()=>x({busy:1}),12000))]);
+  const slot=()=>D.ref(db,'slots/'+n),hold1=()=>D.set(slot(),{u:uid,c:base.slice(6),t:D.serverTimestamp()});
+  /* 30 個場地，建立房間前要先佔到一個；兩分鐘沒更新就視為空場 */
+  async function claim1(){
+    const v=(await lim(D.get(D.ref(db,'slots')))).val()||{},off=await lim(new Promise(k=>D.onValue(D.ref(db,'.info/serverTimeOffset'),x=>k(x.val()||0),{onlyOnce:true}))),now=Date.now()+off;
+    const free=Array.from({length:SLOTS},(_,i)=>String(i)).filter(i=>!v[i]||v[i].t<now-12e4||v[i].u===uid).sort(()=>Math.random()-.5);
+    for(const i of free.slice(0,6)){n=i;try{await lim(hold1());return}catch(e){if(e?.busy)throw e}}
+    n='';throw{full:1}}
+  return{
+    async create(){for(let i=0;i<4;i++){base='rooms/'+newCode();await claim1();try{await lim(D.set(D.ref(db,base),{host:uid,n,t:D.serverTimestamp()}));me='h';return base.slice(6)}catch(e){if(e?.busy)throw e;if(i===3){D.remove(slot()).catch(()=>{});throw{m:'建立房間失敗，請稍後再試'}}}}},
+    async join(c){
+      base='rooms/'+c;const r=(await lim(D.get(D.ref(db,base)))).val();if(!r)throw{m:'找不到這個房間，請確認邀請碼'};
+      if(r.host===uid){me='h';n=r.n}else if(r.guest===uid)me='g';else if(r.guest)throw{m:'這個房間已經有兩個人了'};else{try{await lim(D.set(at('guest'),uid))}catch(e){if(e?.busy)throw e;throw{m:'房間剛被別人加入了'}}me='g'}
+      return me},
+    async start(cb){
+      const o=me==='h'?'g':'h',l=at('e/'+o);let last=null;(await D.get(D.query(l,D.limitToLast(1)))).forEach(s=>{last=s.key});
+      offs.push(D.onChildAdded(last?D.query(l,D.orderByKey(),D.startAfter(last)):l,s=>cb.ev(JSON.parse(s.val()))));
+      offs.push(D.onValue(at('s/'+o),s=>s.val()&&cb.st(JSON.parse(s.val()))));
+      offs.push(D.onValue(at('i/'+o),s=>s.val()&&cb.on(s.val().on)));
+      offs.push(D.onValue(D.ref(db,'.info/connected'),s=>{cb.net(!!s.val());if(s.val()){D.onDisconnect(at('i/'+me)).set({on:false});D.set(at('i/'+me),{on:true});if(me==='h'){D.onDisconnect(slot()).remove();hold1().catch(()=>{})}}}));
+      if(me==='h')beat=setInterval(()=>hold1().catch(()=>{}),20000);
+    },
+    send(o){D.push(at('e/'+me),JSON.stringify(o)).catch(()=>{})},
+    state(o){D.set(at('s/'+me),JSON.stringify(o)).catch(()=>{})},
+    leave(){const b=base,h=me==='h';offs.forEach(f=>f());offs=[];clearInterval(beat);if(!b)return;if(h){D.onDisconnect(slot()).cancel();D.remove(slot()).catch(()=>{})}D.set(at('i/'+me),{on:false}).catch(()=>{});if(h)setTimeout(()=>D.remove(D.ref(db,b)).catch(()=>{}),2500);base='';NET.idle=setTimeout(()=>D.goOffline(db),5000)}   // 離開後斷線，把名額讓給別人
+  };
+}
+const keep=v=>{try{v?sessionStorage.setItem('pp-room',JSON.stringify(v)):sessionStorage.removeItem('pp-room')}catch(e){}};
+function netMsg(t,bad){$('nm').textContent=t||'';$('nm').style.color=bad?'#b3123a':''}
+function netErr(e){
+  NET.L=null;const off=navigator.onLine===false;
+  if(e?.full||e?.busy&&!off){$('fl').hidden=false;$('fl2').textContent=e.full?FULL2:'連線人數已達上限，或連線服務暫時忙碌，請稍後再試。';netMsg('');$('flx').focus()}
+  else netMsg(e?.m||'連不上連線服務，請檢查網路',1)}
+$('flx').onclick=()=>{$('fl').hidden=true;$('nmk').focus()};
+function netView(v){$('nA').hidden=v!=='a';$('nB').hidden=v!=='b'}
+function openNet(code){
+  show('net');netView('a');netMsg('');$('nwho').innerHTML=YOU.map((o,i)=>`<button id="nw${i}" aria-pressed="${i===+sv.who}"><img src="${ART[YK[i]]}" alt="">${o}</button>`).join('');
+  YOU.forEach((o,i)=>$('nw'+i).onclick=()=>{sv.who=i;save();openNet($('nc').value);$('nw'+i).focus()});
+  $('nf').textContent='賽制：'+MODES[sv.mode].n+(+sv.mode===2?`，先達 ${RACE[sv.race]} 分`:'')+'（由建立房間的人決定，可回選單更改）';
+  if(code)$('nc').value=code;
+  if(window.claude){netMsg('連線對戰請到線上版玩：learfocus.github.io/tennis');$('nmk').disabled=$('ngo').disabled=true}
+}
+async function link(){NET.L=await(window.__link?window.__link():fbLink());return NET.L}
+const busy=v=>{$('nmk').disabled=$('ngo').disabled=v};
+async function hostRoom(){
+  wake();busy(true);netMsg('建立房間中…');
+  try{const L=await link();NET.code=await L.create();NET.role='h';await L.start(CB);keep({c:NET.code,t:Date.now()});$('nk').textContent=NET.code;netView('b');netMsg('');clearTimeout(NET.w);NET.w=setTimeout(()=>{if(!NET.on&&NET.L){leaveNet();openNet();netMsg('等了 10 分鐘沒有人加入，房間已關閉。',1)}},6e5)}
+  catch(e){netErr(e)}busy(false);
+}
+async function joinRoom(c,re){
+  c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){netMsg('邀請碼是 6 個字',1);return}
+  wake();busy(true);netMsg(re?'回到剛才的對戰…':'加入房間中…');
+  try{const L=await link();NET.role=await L.join(c);NET.code=c;await L.start(CB);keep({c,t:Date.now()});L.send({e:'hi',who:sv.who,re:re?1:0});netMsg(re?'等待好友回應…':'已加入，等待開始…')}
+  catch(e){netErr(e);if(re)keep(null)}busy(false);
+}
+const invite=()=>location.origin+location.pathname+'#join-'+NET.code;
+const snap=()=>({pt:G.pt,gm:G.gm,sets:G.sets,hist:G.hist,gn:G.gn,srv:G.srv,first:G.first,pid:G.pid});
+function sendGo(sy){NET.L.send({e:'go',who:sv.who,mode:G.netMode,race:G.netRace,first:G.first,sy:sy||null})}
+/* 開始或恢復一場：sy 是對方視角的比分 */
+function netBegin(sy){
+  NET.on=true;keep({c:NET.code,t:Date.now()});NET.rs=null;NET.q=[];NET.rp=NET.gone=NET.me2=NET.op2=false;NET.rate=1;NET.seen=performance.now();NET.pz=false;
+  wake();G.bot=false;G.o=G.o2=NETO;G.dbl=0;G.mode=G.netMode;fresh();
+  if(sy){const f=a=>[a[1],a[0]];Object.assign(G,{pt:f(sy.pt),gm:f(sy.gm),sets:f(sy.sets),hist:sy.hist.map(flipS),gn:sy.gn,srv:1-sy.srv,pid:sy.pid})}
+  show(null);hold();fit();newPoint();document.activeElement?.blur();
+}
+const CB={
+  ev(o){
+    NET.seen=performance.now();
+    if(o.e==='hi'){NET.rival=YK[o.who];
+      if(NET.on&&G.st!=='end'){sendGo(snap());G.pid++;G.flt=0;NET.q=[];NET.rp=false;newPoint();hold()}
+      else if(!NET.on&&NET.role==='h'){G.netMode=+sv.mode;G.netRace=+sv.race;G.first=0;sendGo();netBegin()}return}
+    if(o.e==='go'){NET.rival=YK[o.who];G.netMode=o.mode;G.netRace=o.race;G.first=o.sy?1-o.sy.first:1-o.first;const s=o.sy;if(s)s.pid++;netBegin(s);return}
+    if(!NET.on)return;
+    if(o.e==='bye'){NET.gone=true;keep(null);if(G.st==='end'){$('nx').textContent='好友離開了。';$('again').disabled=true}else hold();return}
+    if(o.e==='pz'){NET.rp=!!o.v;hold();return}
+    if(o.e==='again'){NET.op2=true;if(NET.me2)rematch();else $('nx').textContent='好友想再來一場！';return}
+    if(o.e==='rs'){if(G.st!=='end'){sendGo(snap());G.pid++;G.flt=0;NET.q=[];newPoint()}return}
+    o.at=performance.now();NET.q.push(o);
+  },
+  st(o){const n=performance.now();NET.seen=n;if(NET.hold==='wait')hold();NET.lastC=o.c;NET.lastAt=n;
+    if(o.r){const r=(n-o.r-o.d)/1000;if(r>0&&r<3)NET.rtt+=(r-NET.rtt)*.15}
+    if(o.q===G.pid)NET.rs={...o,at:n}},
+  on(v){NET.off=!v;if(NET.on)hold()},
+  net(v){NET.cut=!v;if(NET.on)hold()}
+};
+function rematch(){if(NET.role!=='h')return;G.first=1-G.first;sendGo();netBegin()}
+/* 需要等人時蓋上提示，遊戲停在原地 */
+function hold(){
+  let t='';if(NET.on&&G.st!=='end'){
+    if(NET.gone)t='好友離開了對戰';else if(NET.cut)t='網路斷線了，正在重新連線…';else if(NET.off)t='好友斷線了，等他回來…';else if(NET.rp)t='好友暫停中…';
+    NET.hold=t?'stop':performance.now()-NET.seen>3500?'wait':'';if(NET.hold==='wait')t='等待好友回應…'}
+  else NET.hold='';
+  $('hold').hidden=!t;$('ht').textContent=t;
+}
+function leaveNet(){clearTimeout(NET.w);if(NET.L){try{NET.L.send({e:'bye'});NET.L.leave()}catch(e){}}NET.L=null;NET.on=false;NET.hold='';NET.q=[];keep(null);$('hold').hidden=true;$('again').disabled=false;G.first=0;G.pid=0;if(location.hash.startsWith('#join-'))history.replaceState(null,'',location.pathname+location.search)}
+const say2=o=>NET.on&&NET.L&&NET.L.send(o);
+/* 送出自己的擊球；座標轉成對方視角 */
+function netHit(p){const b=G.ball;say2({e:'hit',x:n3(-b.x),y:n3(-b.y),z:n3(b.z),vx:n3(-b.vx),vy:n3(-b.vy),vz:n3(b.vz),g:b.g,k:b.k,s:b.serve?1:0,m:b.smash?1:0,h:b.hot?1:0,sd:p.side});
+  const t=(ideal(1)||landing()||{t:1}).t;NET.rate=cl(t/(t+NET.rtt+.05),.72,1)}   // 自己打出的球稍微放慢，剛好蓋掉來回延遲
+function netApply(o){
+  const p=G.op,b=G.ball;
+  if(o.e==='toss'){p.x=-o.x;toss(p,o.k)}
+  else if(o.e==='nt'){G.st='serve';G.ball=null;G.t=0}
+  else if(o.e==='hit'){
+    const old=b&&!b.toss?{x:b.x,y:b.y,z:b.z}:null;
+    G.ball={x:o.x,y:o.y,z:o.z,vx:o.vx,vy:o.vy,vz:o.vz,g:o.g,k:o.k,n:0,by:1,hit:p,serve:!!o.s,smash:!!o.m,hot:!!o.h,passed:false,dead:false};
+    if(old&&Math.hypot(old.x-o.x,old.y-o.y)<5)G.off={x:old.x-o.x,y:old.y-o.y,z:old.z-o.z,t:0};
+    p.side=o.sd;p.anim=.32;p.sw=null;G.trail=[];G.rally++;G.cl=null;G.st='rally';G.stats.rally=Math.max(G.stats.rally,G.rally);
+    if(o.h){burst(o.x,o.y,o.z,'#b65cff',18);noise(.45,420,.3,.6)}
+    snd(o.k==='flat'?230:o.k==='top'?300:o.k==='slice'?420:340,.12,'triangle',.3,90);
+  }else if(o.e==='j')judge(o.c);
+}
+function netPump(){
+  while(NET.q.length){
+    const o=NET.q[0],b=G.ball,late=performance.now()-o.at,s=G.st,skip=s==='over'||s==='fault'||s==='change';let ok=false;
+    if(skip){if(o.e==='toss'||o.e==='hit'){G.t=99}return}
+    if(o.e==='toss')ok=s==='serve'&&G.server===G.op;
+    else if(o.e==='nt')ok=s==='toss';
+    else if(o.e==='hit')ok=o.s?(s==='toss'||s==='serve')&&G.server===G.op:s==='rally'&&b.by===0;
+    else if(o.e==='j')ok=s==='rally'&&b.by===0&&(late>450||(o.c==='net'?b.passed:o.c==='out'?b.n>=1:b.n>=2));   // 等畫面上的球也到了再宣判
+    if(!ok){if(late>4000){NET.q=[];if(NET.role==='h'){sendGo(snap());G.pid++;G.flt=0;newPoint()}else say2({e:'rs'})}return}
+    NET.q.shift();netApply(o);
+  }
+}
+function netMove(p,dt){
+  const r=NET.rs;if(!r)return;const a=Math.min(.25,(performance.now()-r.at)/1000+NET.rtt/2),tx=cl(-(r.x+r.vx*a),-7.4,7.4),ty=cl(-(r.y+r.vy*a),1,14.8),k=1-Math.exp(-dt*13),ox=p.x,oy=p.y;
+  p.x+=(tx-p.x)*k;p.y+=(ty-p.y)*k;p.vx=(p.x-ox)/dt;p.vy=(p.y-oy)/dt;p.run+=Math.hypot(p.x-ox,p.y-oy);p.st=r.st;p.sw=r.w?{t:1}:null;if(r.sd&&r.w)p.side=r.sd;
+}
+setInterval(()=>{
+  if(!NET.on||!NET.L)return;const p=G.me,n=performance.now();if(G.st!=='end'){if(NET.hold!=='stop')hold()}
+  NET.L.state({x:n3(p.x),y:n3(p.y),vx:n3(p.vx),vy:n3(p.vy),st:Math.round(p.st),w:p.sw?1:0,sd:p.side,q:G.pid,c:Math.round(n),r:NET.lastC,d:Math.round(n-NET.lastAt)});
+},80);
+
+$('fr').onclick=()=>openNet();$('nmk').onclick=hostRoom;$('ngo').onclick=()=>joinRoom($('nc').value);$('nc').onkeydown=e=>{if(e.key==='Enter')joinRoom($('nc').value)};
+$('nbk').onclick=()=>{leaveNet();menu();demo()};$('hx').onclick=()=>{leaveNet();menu();demo()};
+$('ncp').onclick=async()=>{const u=invite(),b=$('ncp');try{if(isTouch()&&navigator.share){await navigator.share({title:'怦怦網球',text:'來跟我打一場網球！邀請碼 '+NET.code,url:u});return}await navigator.clipboard.writeText(u);b.textContent='已複製連結'}catch(e){if(e?.name!=='AbortError')netMsg(u)}setTimeout(()=>b.textContent='傳送邀請連結',2000)};
 
 /* ---------- 畫面 ---------- */
 const cv=$('cv'),c=cv.getContext('2d'),bg=document.createElement('canvas');let W,H,F,CH,HOR,CX,dpr,rot=false,full=false,fsT=0;
@@ -658,6 +841,16 @@ const ART={'boy': 'data:image/webp;base64,UklGRq6SAABXRUJQVlA4WAoAAAAQAAAAUwEAfw
 const YS=['boy','girl'];for(const k of YS){IMG[k]=new Image();IMG[k].src=ART[k]}
 const TALL={boy:1.98,girl:1.84};
 function front(k,x,y,u,hop=0){const m=IMG[k];if(!m.naturalWidth)return;const h=TALL[k]*u,w=h*m.naturalWidth/m.naturalHeight;c.drawImage(m,x-w/2,y-h-hop*u+u*.04,w,h)}
+/* 連線對手：正面原圖加上揮拍的手 */
+function rival(g,px,py,s,k,m={}){
+  const im=IMG[k];if(!im.naturalWidth)return;const h=TALL[k],w=h*im.naturalWidth/im.naturalHeight,sd=m.side||1,f=Math.sin((m.run||0)*4.2),ink='#231a1c',boy=k==='boy';
+  g.save();g.translate(px,py-(m.hop||0)*s-Math.abs(f)*s*.05);g.scale(s,s);g.rotate(f*.04+(m.sad?.05:0));g.drawImage(im,-w/2,-h+.04,w,h);
+  g.translate(sd*.24,-.84);g.scale(sd,1);g.lineCap='round';
+  if(m.anim>.06){const e=-2+(1-m.anim/.32)*3.2;g.lineCap='butt';for(let i=0;i<5;i++){g.strokeStyle=`rgba(255,255,255,${.5-i*.09})`;g.lineWidth=.4;g.beginPath();g.arc(0,0,.95,Math.max(-2.2,e-.22*(i+1)),Math.max(-2.2,e-.22*i));g.stroke()}g.lineCap='round'}
+  g.rotate(m.anim?-2+(1-m.anim/.32)*3.2:.45-2.4*(m.wind||0));const L=.42,st=(a,b,w,c)=>{g.beginPath();g.moveTo(a,0);g.lineTo(b,0);g.lineWidth=w;g.strokeStyle=c;g.stroke()};
+  st(.02,L,.18,ink);st(.02,L,.115,'#fde0c6');st(0,boy?.17:.3,.26,ink);st(0,boy?.17:.3,.19,boy?'#22305c':'#e0d3b8');
+  g.strokeStyle=ink;g.lineWidth=.08;g.beginPath();g.moveTo(L,0);g.lineTo(L+.26,-.06);g.stroke();g.beginPath();g.ellipse(L+.56,-.13,.32,.24,-.2,0,7);g.fillStyle='#ffffffa6';g.fill();g.strokeStyle='#3f7fe0';g.lineWidth=.075;g.stroke();g.restore();
+}
 /* 主角背面（描邊畫風） */
 function human(g,px,py,s,k,m={}){
   g.save();g.translate(px,py-(m.hop||0)*s);g.scale(s,s);g.lineJoin=g.lineCap='round';
@@ -734,7 +927,8 @@ function burst(x,y,z,col,n){if(!calm)for(let i=0;i<n;i++)G.fx.push({x,y,z,vx:rnd
 function actor(p){
   const[x,y,u]=pj(p.x,p.y),mv=Math.hypot(p.vx,p.vy)>.6,hop=p.joy?Math.abs(Math.sin(p.joy*9))*.28:0,o={side:p.t?-p.side:p.side,anim:p.anim,wind:p.sw?Math.min(1,p.sw.t/.06):0,run:mv?p.run:0,hop};
   ell(c,x,y,u*.75,u*.24,'#40203f4d');
-  if(p.t)critter(c,x,y+u*.05,u*1.42,p.look,{...o,glad:p.joy>0,sad:G.T[0][0].joy>0});
+  if(p.t&&typeof p.look==='string')rival(c,x,y+u*.05,u*1.42,p.look,{...o,sad:G.me.joy>0});
+  else if(p.t)critter(c,x,y+u*.05,u*1.42,p.look,{...o,glad:p.joy>0,sad:G.T[0][0].joy>0});
   else{const j=(p.joy>0||G.emo&&G.emo.sad)&&G.st!=='rally';if(j)front(p.look,x,y,u*1.25,hop);else human(c,x,y+u*.05,u*1.25,p.look,o);
     if(p===G.me&&G.dbl&&!G.bot){const t=y-u*(TALL[p.look]*1.25+.3+hop);poly(c,[[x-9,t-12],[x+9,t-12],[x,t]],'#e9f24d')}}
   if(p.st<25&&!G.bot&&Math.sin(performance.now()/160)>0)ell(c,x+u*.85,y-u*2.3,u*.09,u*.15,'#bdeaff');
@@ -756,7 +950,7 @@ function flame(x,y,R){
   if(!calm&&!G.paused){const b=G.ball;for(let i=0;i<2;i++)G.fx.push({x:b.x+rnd(.2,-.2),y:b.y,z:b.z+rnd(.2,-.1),vx:rnd(1.6,-1.6),vz:rnd(3.4,.6),l:rnd(.55,.25),c:['#b65cff','#e29bff','#7a2be2'][rnd(3)|0]})}
 }
 function drawBall(){
-  const b=G.ball;if(!b)return;const[x,y]=pj(b.x,b.y),[a,z,u]=pj(b.x,b.y,b.z),r=Math.max(4,u*.17);
+  let b=G.ball;if(!b)return;const of=G.off;if(of){of.t+=1/60;const k=1-of.t/.13;if(k<=0)G.off=null;else b={...b,x:b.x+of.x*k,y:b.y+of.y*k,z:Math.max(0,b.z+of.z*k)}}const[x,y]=pj(b.x,b.y),[a,z,u]=pj(b.x,b.y,b.z),r=Math.max(4,u*.17);
   ell(c,x,y,r*1.15,r*.45,'#40203f73');
   const T=G.trail,col=SH[b.k].c,fire=b.hot&&!b.dead;if(fire)flame(a,z,r);c.lineCap='round';if(!fire)for(let i=1;i<T.length;i++){const p=pj(...T[i-1]),q=pj(...T[i]);c.globalAlpha=i/T.length*.8;c.strokeStyle=col;c.lineWidth=r*1.5*i/T.length;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}c.globalAlpha=1;
   if(!G.bot&&G.st==='rally'&&b.by===1&&!(b.serve&&!b.n)&&!(b.serve&&G.rcv!==G.me)&&reach(G.me,b,1.75)){c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(a,z,r*2.1,0,7);c.stroke()}
@@ -773,7 +967,7 @@ function draw(dt){
   let sx=0,sy=0;if(G.shake>.2){sx=rnd(G.shake,-G.shake)*dpr*.6;sy=rnd(G.shake,-G.shake)*dpr*.6;c.drawImage(bg,sx,sy);G.shake*=Math.exp(-dt*16)}
   c.setTransform(dpr,0,0,dpr,sx,sy);
   // 場邊加油的另一半
-  if(!G.dbl){ const[x,y,u]=pj(8.4,.2),j=G.me.joy,hop=j?Math.abs(Math.sin(j*10))*.35:0;ell(c,x,y,u*1.05,u*.3,'#40203f40');
+  if(!G.dbl&&!(NET.on&&NET.rival===YK[1-sv.who])){ const[x,y,u]=pj(8.4,.2),j=G.me.joy,hop=j?Math.abs(Math.sin(j*10))*.35:0;ell(c,x,y,u*1.05,u*.3,'#40203f40');
     front(YK[1-sv.who],x,y,u*1.7,hop);
     if(G.heart>0){G.heart-=dt;const t=1-G.heart/1.4,q=pj(G.me.x,G.me.y,1.6);heart(x+(q[0]-x)*t,y-u*3+(q[1]-y+u*3)*t-Math.sin(t*3.1)*60,20,'#ff3f72')} }
   if(G.marks){G.marks.t-=dt;if(G.marks.t>0){const[x,y,u]=pj(G.marks.x,G.marks.y);c.globalAlpha=Math.min(1,G.marks.t*2);ell(c,x,y,u*.25,u*.1,'#fff');c.globalAlpha=1}}
@@ -792,18 +986,22 @@ function draw(dt){
 let last=0,acc=0;
 function loop(n){
   const dt=Math.min(.05,(n-last)/1000||0);last=n;pads();
-  if(!G.paused&&G.stop>0)G.stop-=dt;
+  if(NET.on&&!G.paused&&!NET.hold)netPump();
+  if(NET.hold){}
+  else if(!G.paused&&G.stop>0)G.stop-=dt;
   else if(!G.paused){acc+=dt;while(acc>=1/120){step(1/120);acc-=1/120}if(G.ball&&!G.ball.toss&&!G.ball.dead){G.trail.push([G.ball.x,G.ball.y,G.ball.z]);if(G.trail.length>16)G.trail.shift()}}
   draw(G.paused?0:dt);requestAnimationFrame(loop);
 }
 addEventListener('resize',fit);
 function boot(d){
   labels();ms();menu();demo();
+  { const h=location.hash.match(/^#join-([A-Z0-9]{6})$/i);let o=null;try{o=JSON.parse(sessionStorage.getItem('pp-room')||'null')}catch(e){}
+    if(o&&Date.now()-o.t<36e5&&(!h||h[1].toUpperCase()===o.c)){openNet(o.c);joinRoom(o.c,1)}else if(h)openNet(h[1].toUpperCase())}
   if(d&&d.pt){sv.opp=d.opp;sv.mode=d.mode;begin();Object.assign(G,{pt:d.pt,gm:d.gm,sets:d.sets||[0,0],hist:d.hist||[],gn:d.gn||0,srv:d.srv,stats:d.stats});newPoint();pause(true)}
   requestAnimationFrame(loop);document.fonts?.load('20px Huninn','怦怦網球').then(back,()=>{});
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>G.bot||G.st==='end'?{}:{opp:sv.opp,mode:G.mode,pt:G.pt,gm:G.gm,sets:G.sets,hist:G.hist,gn:G.gn,srv:G.srv,stats:G.stats});
+hot?.snapshot?.(()=>G.bot||NET.on||G.st==='end'?{}:{opp:sv.opp,mode:G.mode,pt:G.pt,gm:G.gm,sets:G.sets,hist:G.hist,gn:G.gn,srv:G.srv,stats:G.stats});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
