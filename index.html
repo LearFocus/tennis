@@ -47,7 +47,8 @@ html:not(.touch) #tools button{min-height:34px;font-size:14px;border-radius:11px
 #pop{position:fixed;transform:translate(-50%,-100%);pointer-events:none;color:#fff;font-size:18px;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;white-space:nowrap}
 #stick{position:fixed;left:18px;bottom:max(20px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;background:#40203f59;border:3px solid #ffffff8c;touch-action:none}
 #stick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--paper);box-shadow:0 4px 0 #40203f66}
-html:not(.touch) #stick{display:none}
+#zone{position:fixed;left:0;top:84px;bottom:0;width:56%;touch-action:none}#stick{pointer-events:none}
+html:not(.touch) #stick,html:not(.touch) #zone{display:none}
 .dia{display:grid;grid-template:repeat(3,58px)/repeat(3,58px)}
 .dia>:nth-child(1){grid-area:1/2}.dia>:nth-child(2){grid-area:2/1}.dia>:nth-child(3){grid-area:2/3}.dia>:nth-child(4){grid-area:3/2}
 #pad{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));touch-action:none}
@@ -68,7 +69,7 @@ html:not(.touch) #pad{transform:scale(.92);transform-origin:100% 100%}
   <div id="tools"><button class="fsb" id="fs0">全螢幕</button><button id="snd">音效開</button><button id="pause">暫停</button></div>
 </div>
 <div id="msg" aria-live="polite"></div><div id="pop"></div>
-<div id="ctl" hidden><div id="stick"><i></i></div><div id="pad" class="dia"></div></div>
+<div id="ctl" hidden><div id="zone"></div><div id="stick"><i></i></div><div id="pad" class="dia"></div></div>
 
 <style>
 .sheet{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:16px;background:#40203f66}
@@ -95,7 +96,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 .short #hud{top:6px}
 .short .sheet{padding:10px}.short .card{width:min(740px,100%);padding:14px 20px;border-radius:20px}.short h1{font-size:34px}.short .row{margin-top:12px}.short fieldset{margin-top:6px}
 .short #menu .card{display:grid;grid-template-columns:3fr 2fr;column-gap:18px}.short #menu .hd,.short #menu .row,.short #menu .card>p{grid-column:1/-1}.short #menu .card>p{margin:2px 0}.short #menu .how{margin-top:8px}
-.short #yous img{height:70px}.short #yous #yous1 img{height:65px;margin-top:5px}.short .nms{margin-top:6px}.short .nmi{height:40px}.short #yf{grid-row:span 2}.short #menu .hd+p{display:none}.short #menu .row{bottom:-10px;padding-block:6px 16px}.short #menu .opt small{font-size:13px}.short #duo img{height:64px}.short #duo img+img{height:60px}.short #opps canvas{width:58px;height:58px}.short #gr{font-size:72px}.short #stats{margin-top:8px;gap:6px 8px;grid-template-columns:repeat(6,auto)}.short #stats dd{font-size:21px}.short #msg{top:30%}
+.short #yous img{height:70px}.short #yous #yous1 img{height:65px;margin-top:5px}.short .nms{margin-top:6px}.short .nmi{height:40px}.short #yf{grid-row:span 2}.short #menu .hd+p{display:none}.short #menu .row{bottom:-10px;padding-block:6px 16px}.short #menu .opt small{font-size:13px}.short #duo img{height:64px}.short #duo img+img{height:60px}.short #opps canvas{width:58px;height:58px}.short #gr{font-size:72px}.short #stats{margin-top:8px;gap:6px 8px;grid-template-columns:repeat(4,auto)}.short #stats dd{font-size:21px}.short #msg{top:30%}
 .how{font-size:15px;margin-top:14px}
 #set .dia{grid-template:repeat(3,56px)/repeat(3,minmax(0,112px));justify-content:center;gap:6px;margin:14px 0}
 #set select{width:100%;padding:0 8px;font-size:16px;height:52px}
@@ -103,7 +104,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 #res{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 #gr{font-size:96px;line-height:1;color:var(--rose);min-width:.9em;text-align:center}
 #sc{font-size:34px;line-height:1.1}
-#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:18px 0 0}#stats dt{font-size:14px}#stats dd{margin:0;font-size:25px;line-height:1.15}
+#stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 14px;margin:18px 0 0}.nar #stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stats dt{font-size:14px}#stats dd{margin:0;white-space:nowrap;font-size:24px;line-height:1.15}
 </style>
 <div class="sheet" id="menu"><div class="card">
   <div class="hd"><h1>怦怦網球</h1><div class="hb"><button id="bg1">音樂關</button><button class="fsb" id="fs1">全螢幕</button></div></div><p>兩個人，一顆球，一起贏下這場。</p>
@@ -133,7 +134,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 <div class="sheet" id="hold" hidden><div class="card" style="text-align:center"><h2 id="ht"></h2><div class="row"><button id="hx">離開對戰</button></div></div></div>
 <div class="sheet" id="set" hidden><div class="card">
   <h2>玩法與按鍵</h2>
-  <p class="how">電腦用 W A S D 移動、方向鍵擊球；手機用左邊搖桿移動、右邊四顆鍵擊球。也支援手把。按 F 切換全螢幕，手機全螢幕會自動轉成橫向。</p>
+  <p class="how">電腦用 W A S D 移動、方向鍵擊球；手機按住畫面左半邊任何地方就能移動，用右邊四顆鍵擊球。也支援手把。按 F 切換全螢幕，手機全螢幕會自動轉成橫向。</p>
   <div class="dia" id="map"></div>
   <div class="tip">
     <b class="flat">平擊</b><span>最快、過網低，適合一拍致勝，低球硬打容易掛網</span>
@@ -225,7 +226,7 @@ const bgStop=()=>mus?.pause();
 // t:隊伍 0 我方(近端) 1 對手(遠端)；lv:電腦能力，真人為 null
 const who=(t,k,lv,look)=>({t,k,lv,look,x:k?2.5:0,y:t?12:-12,hx:0,hy:12.1,vx:0,vy:0,st:100,sw:null,cool:0,anim:0,side:1,run:0,joy:0,re:0});
 const G={st:'menu',bot:true,paused:false,t:0,T:[[],[]],ps:[],ball:null,pt:[0,0],gm:[0,0],sets:[0,0],hist:[],srv:0,gn:0,flt:0,streak:0,fx:[],trail:[],stats:null,o:OP[0],mode:0,dbl:0,shake:0,heart:0};
-const zero=()=>({pts:[0,0],win:0,ace:0,err:0,df:0,rally:0,hits:0,perf:0,t:0});
+const zero=()=>({pts:[0,0],win:0,ace:0,err:0,df:0,rally:0,hits:0,perf:0,smash:0,t:0});
 G.stats=zero();
 const SHIRT=['#6fb7e8','#ffd04f','#e8455f','#7bcf8e','#b58cf0','#ff9a5c'];
 function lineup(){
@@ -308,7 +309,7 @@ function strike(p,k,q){
   spend(p,s.cost);if(smash)p.jump=.32,p.gh=[];
   launch(p,k,tx,ty,(smash?SMASH.v:1)*(l?l.pow:.82+.18*q)*(1-tired*.14),{net,smash});
   G.stats.rally=Math.max(G.stats.rally,G.rally);
-  if(!l){G.stats.hits++;const pf=q>=.95;if(pf)G.stats.perf++;pop(smash?'殺球！球速 +20%':(pf?'完美':q>.65?'不錯':G.late?'太晚':'太早')+' '+s.n);burst(b.x,b.y,b.z,s.c,pf?10:4);impact(b,k,smash?1:pf?.75:q*.5)}
+  if(!l){G.stats.hits++;if(smash)G.stats.smash=(G.stats.smash||0)+1;const pf=q>=.95;if(pf)G.stats.perf++;pop(smash?'殺球！球速 +20%':(pf?'完美':q>.65?'不錯':G.late?'太晚':'太早')+' '+s.n);burst(b.x,b.y,b.z,s.c,pf?10:4);impact(b,k,smash?1:pf?.75:q*.5)}
   if(smash)smashFx(b)
 }
 function smashFx(b){burst(b.x,b.y,b.z,'#ff4d5e',14);noise(.16,700,.5,.7);snd(320,.16,'sawtooth',.12,70)}
@@ -496,14 +497,29 @@ addEventListener('keydown',e=>{
   if(SK[e.code]){e.preventDefault();if(!e.repeat)press(SK[e.code])}
 });
 addEventListener('keyup',e=>down.delete(e.code));
-addEventListener('blur',()=>{down.clear();if(performance.now()-fsT>1000&&!G.bot&&G.st!=='end')pause(true)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!G.bot&&G.st!=='end')pause(true)});
+// 只有暫停鈕（或 Esc、P、手把 Start）會暫停；切到別的 App 時畫面自然停住，回來緩一下就接著打
+addEventListener('blur',()=>down.clear());
+document.addEventListener('visibilitychange',()=>{
+  if(G.bot||G.st==='end'||G.paused)return;
+  if(!document.hidden)G.stop=.8;
+  if(NET.on){NET.pz=document.hidden;say2({e:'pz',v:document.hidden?1:0})}
+});
 const touch=()=>document.documentElement.classList.add('touch');if(matchMedia('(any-pointer:coarse)').matches)touch();addEventListener('pointerdown',e=>e.pointerType==='touch'&&touch(),true);
-const sk=$('stick'),knob=sk.firstElementChild;let sid=null;
-function sm(e){const r=sk.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/48,y=(e.clientY-r.top-r.height/2)/48;if(rot)[x,y]=[y,-x];const m=Math.max(1,Math.hypot(x,y));x/=m;y/=m;knob.style.transform=`translate(${x*42}px,${y*42}px)`;joy.x=Math.abs(x)<.15?0:x;joy.y=Math.abs(y)<.15?0:-y}
-sk.addEventListener('pointerdown',e=>{sid=e.pointerId;sk.setPointerCapture(sid);sm(e)});
-sk.addEventListener('pointermove',e=>{if(e.pointerId===sid)sm(e)});
-for(const n of['pointerup','pointercancel'])sk.addEventListener(n,()=>{sid=null;joy.x=joy.y=0;knob.style.transform=''});
+/* 浮動搖桿：左半邊按哪裡，哪裡就是中心；手指拉太遠時底座會跟著走，放開回到原位 */
+const sk=$('stick'),knob=sk.firstElementChild,zone=$('zone'),SR=46;let sid=null,sx0=0,sy0=0;
+const local=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+const skAt=()=>{sk.style.cssText=`left:${sx0-68}px;top:${sy0-68}px;bottom:auto`};
+function skOff(){sid=null;joy.x=joy.y=0;knob.style.transform='';sk.style.cssText=''}
+function sm(e){
+  const[a,b]=local(e);let x=a-sx0,y=b-sy0,m=Math.hypot(x,y);
+  if(m>SR*1.5){const k=1-SR*1.5/m;sx0+=x*k;sy0+=y*k;x-=x*k;y-=y*k;m=SR*1.5;skAt()}
+  const f=Math.min(1,m/SR)/(m||1);x*=f;y*=f;knob.style.transform=`translate(${x*42}px,${y*42}px)`;
+  const off=Math.hypot(x,y)<.2;joy.x=off?0:x;joy.y=off?0:-y}
+zone.addEventListener('pointerdown',e=>{if(sid!==null)return;sid=e.pointerId;try{zone.setPointerCapture(sid)}catch(_){}[sx0,sy0]=local(e);skAt();sm(e)});
+zone.addEventListener('pointermove',e=>{if(e.pointerId===sid)sm(e)});
+for(const n of['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(n,e=>{if(e.pointerId===sid)skOff()});
+// 場上的觸控不交給瀏覽器，避免選字、放大鏡、捲動或視窗失去焦點
+for(const i of['cv','zone','pad'])$(i).addEventListener('touchstart',e=>e.cancelable&&e.preventDefault(),{passive:false});
 $('pad').innerHTML=POS.map(p=>`<button id="b-${p}"></button>`).join('');
 $('pad').addEventListener('pointerdown',e=>{e.preventDefault();const r=$('pad').getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(rot)[x,y]=[y,-x];press(Math.abs(x)>Math.abs(y)?x>0?'right':'left':y>0?'down':'up')});
 $('pad').addEventListener('contextmenu',e=>e.preventDefault());
@@ -544,7 +560,7 @@ function menu(){
   }
   const b=sv.best[bk()];$('best').textContent=b?`最佳成績 ${b.s} 分，評級 ${b.g}`:'這個組合還沒有紀錄，來創第一筆吧。';
 }
-function show(id){for(const s of['menu','set','pz','end','net'])$(s).hidden=s!==id;$('pv').hidden=true;const play=!G.bot;$('hud').hidden=!play;G.paused&&play?bgStop():bgPlay();$('ctl').hidden=!play||!!id}
+function show(id){for(const s of['menu','set','pz','end','net'])$(s).hidden=s!==id;$('pv').hidden=true;const play=!G.bot;$('hud').hidden=!play;G.paused&&play?bgStop():bgPlay();$('ctl').hidden=!play||!!id;if($('ctl').hidden)skOff()}
 function fresh(){G.pt=[0,0];G.gm=[0,0];G.sets=[0,0];G.hist=[];G.srv=G.first||0;G.pid=0;G.streak=0;G.fx=[];G.started=false;G.gameWon=-1;G.paused=false;G.stats=zero();G.gn=0;G.emo=null;lineup()}
 function demo(){G.bot=true;G.mode=0;G.o=OP[sv.opp];G.o2=foe2();G.dbl=+sv.dbl;fresh();say('','');newPoint();show('menu');fit()}
 function begin(){wake();G.bot=false;G.o=OP[sv.opp];G.o2=foe2();G.first=0;G.dbl=+sv.dbl;G.mode=sv.mode;fresh();show(null);fit();newPoint();document.activeElement?.blur()}
@@ -559,9 +575,9 @@ function finish(w){
   $('et').textContent=won?(NET.on?`${me1()}贏了${rn()}！`:G.dbl?us()+'贏了！':G.o.k==='hawk'?'魔王夜鷹被你擊敗了！':G.o.k==='rabbit'?'贏了！牠決定不吃醋了':me1()+'贏了！'):opn()+'贏了這場';
   $('gr').textContent=g;$('sc').textContent=sc+' 分';$('ti').textContent=TT[g];
   $('nx').textContent=(nb?'新紀錄！':`最佳 ${old.s} 分。`)+(nx?` 表現分再 ${Math.max(1,Math.ceil(nx[0]-r))} 分就能升到 ${nx[1]}。`:'');
-  const m=Math.floor(s.t/60),D=[['比數',G.mode===1?G.sets.join('：'):G.hist[0]],goal()?['目標','先達 '+goal()+' 分']:['總得點',s.pts.join('：')],['最長來回',s.rally+' 拍'],['完美擊球',(s.hits?Math.round(100*s.perf/s.hits):0)+'%'],['致勝球／ACE',s.win+'／'+s.ace],['失誤',s.err+s.df]];
+  const m=Math.floor(s.t/60),D=[['比數',G.mode===1?G.sets.join('：'):G.hist[0]],goal()?['目標','先達 '+goal()+' 分']:['總得點',s.pts.join('：')],['最長來回',s.rally+' 拍'],['用時',m+' 分 '+Math.round(s.t%60)+' 秒'],['完美擊球',(s.hits?Math.round(100*s.perf/s.hits):0)+'%'],['致勝球／ACE',s.win+'／'+s.ace],['殺球',(s.smash||0)+' 顆'],['失誤',s.err+s.df]];
   $('stats').innerHTML=D.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  G.card={won,g,sc,nb,head:$('et').textContent,ti:TT[g],D:D.concat([['用時',m+' 分 '+Math.round(s.t%60)+' 秒']]),vs:(NET.on?'連線對戰':G.dbl?'雙打':'單打')+'　'+us()+' 對 '+opn()+(G.mode===1?'　'+G.hist.join('、'):goal()?'　達陣 '+goal()+' 分':''),foes:G.T[1].map(p=>p.look),who:sv.who,net:NET.on};
+  G.card={won,g,sc,nb,head:$('et').textContent,ti:TT[g],D,vs:(NET.on?'連線對戰':G.dbl?'雙打':'單打')+'　'+us()+' 對 '+opn()+(G.mode===1?'　'+G.hist.join('、'):goal()?'　達陣 '+goal()+' 分':''),foes:G.T[1].map(p=>p.look),who:sv.who,net:NET.on};
   $('shot').textContent='下載成績圖';show('end');$('ctl').hidden=true;tune(won?[523,659,784,1047]:[392,330,262]);$('again').focus();
   if(NET.on)keep(null);G.png=null;const mk=()=>{const cd=G.card;return new Promise(ok=>card(cd).toBlob(ok,'image/png')).then(b=>{if(cd===G.card)G.png=b;return b})};
   G.mk=(document.fonts?document.fonts.load('40px Huninn','評級成績').catch(()=>{}):Promise.resolve()).then(mk);
@@ -605,7 +621,7 @@ function card(d){
   f(200,165,1010,d.g,'#e85d7f','center');f(84,290,930,d.sc+' 分','#40203f');f(36,290,984,d.ti,'#40203f');if(d.nb){g.font='34px Huninn,sans-serif';g.fillStyle='#e9f24d';g.beginPath();g.roundRect(W-250,866,150,58,29);g.fill();f(32,W-175,907,'新紀錄','#40203f','center')}
   let q=30;g.font=q+'px Huninn,sans-serif';while(g.measureText(d.vs).width>W-390&&q>20){q-=2;g.font=q+'px Huninn,sans-serif'}f(q,290,1030,d.vs,'#8a5a76');
   g.fillStyle='#ffdfe2';g.fillRect(96,1056,W-192,4);
-  const pick=d.D.filter(a=>a[0]!=='失誤');pick.forEach(([a,b],i)=>{const x=96+(i%3)*304,y=1100+(i/3|0)*92;f(26,x,y,a,'#8a5a76');f(44,x,y+46,String(b),'#40203f')});
+  d.D.forEach(([a,b],i)=>{const x=96+(i%4)*228,y=1100+(i/4|0)*92;f(26,x,y,a,'#8a5a76');let q=42;g.font=q+'px Huninn,sans-serif';while(g.measureText(String(b)).width>212&&q>24){q-=2;g.font=q+'px Huninn,sans-serif'}f(q,x,y+46,String(b),'#40203f')});
   const u=/(^|\.)claude|^localhost|^[\d.:\[]+/.test(location.host)||!/^http/.test(location.protocol)?'':location.host+location.pathname.replace(/(index\.html)?$/,'').replace(/\/$/,'');
   if(u)f(30,W/2,1326,'來挑戰我：'+u,'#fff','center');else f(30,W/2,1326,'兩個人，一顆球，一起贏下這場','#fff','center');
   return v;
