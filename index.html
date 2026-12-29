@@ -177,10 +177,10 @@ const SH={
 const POS=['up','left','right','down'],ARW={up:'↑',left:'←',right:'→',down:'↓'},PN={up:'上鍵',left:'左鍵',right:'右鍵',down:'下鍵'};
 const DEF={up:'lob',left:'top',right:'flat',down:'slice'};
 const OP=[
- {n:'賴床熊',s:'熊',d:'簡單・慢吞吞',k:'bear',c:'#8c5a3c',sh:'#6fb7e8',v:5.5,err:.15,pow:.85,re:.4,aim:.35,q:1},
- {n:'已讀不回貓',s:'貓',d:'普通・難捉摸',k:'cat',c:'#6d6a86',sh:'#ffd04f',v:6.8,err:.085,pow:.92,re:.25,aim:.6,q:1.35},
- {n:'吃醋兔',s:'兔',d:'困難・火力強',k:'rabbit',c:'#fff1ee',sh:'#e8455f',v:7,err:.05,pow:1.02,re:.15,aim:.8,q:1.8},
- {n:'夜鷹',s:'鷹',d:'魔王・夜空霸主',k:'hawk',c:'#2a2d42',sh:'#ff9a5c',v:8,err:.035,pow:1.05,re:.12,aim:.9,q:2.2}];
+ {n:'賴床熊',s:'熊',d:'簡單・慢吞吞',k:'bear',c:'#8c5a3c',sh:'#6fb7e8',v:5.5,err:.18,pow:.9,re:.4,aim:.25,q:.85},
+ {n:'已讀不回貓',s:'貓',d:'普通・難捉摸',k:'cat',c:'#6d6a86',sh:'#ffd04f',v:7,err:.12,pow:.94,re:.3,aim:.4,q:1},
+ {n:'吃醋兔',s:'兔',d:'困難・火力強',k:'rabbit',c:'#fff1ee',sh:'#e8455f',v:7.5,err:.08,pow:1,re:.2,aim:.6,q:1.5},
+ {n:'夜鷹',s:'鷹',d:'魔王・夜空霸主',k:'hawk',c:'#2a2d42',sh:'#ff9a5c',v:8,err:.05,pow:1.05,re:.12,aim:.75,q:2}];
 const MODES=[{n:'一局決勝負',d:'先拿 6 分',w:1},{n:'三戰兩勝',d:'先拿 2 局',w:2},{n:'達陣模式',d:'先達標就贏',w:1}],RACE=[6,7,8,9,10,11];
 const YOU=['男生','女生'],YK=['boy','girl'],LV=['弱','普通','強','魔王'],opn=()=>NET.on?rn():!G.dbl?G.o.n:G.o2===G.o?G.o.n+'×2':G.o.s+'＆'+G.o2.s;
 const BOT={v:6.4,err:.07,pow:.95,re:.2,aim:.6};
