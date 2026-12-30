@@ -137,12 +137,12 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
   <p class="how">電腦用 W A S D 移動、方向鍵擊球；手機按住畫面左半邊任何地方就能移動，用右邊四顆鍵擊球。也支援手把。按 F 切換全螢幕，手機全螢幕會自動轉成橫向。</p>
   <div class="dia" id="map"></div>
   <div class="tip">
-    <b class="flat">平擊</b><span>最快、過網低，適合一拍致勝，低球硬打容易掛網</span>
+    <b class="flat">平擊</b><span>最快、過網低，適合一拍致勝，球太低時會變慢</span>
     <b class="top">上旋</b><span>過網高又急墜，落地高彈，穩定相持</span>
     <b class="slice">下旋</b><span>慢而低彈、最省體力，按住後方向可放小球</span>
     <b class="lob">高吊</b><span>飛越上網的對手，也能爭取回位時間，太淺會被殺球</span>
   </div>
-  <p class="how">地上的黃點是來球的落點，站在它後方等球彈起。球出現白圈時就打得到，按住方向可決定回球落點。發球按一次拋球，再按一次擊球，抓準時機的完美發球會燃起紫色火焰，球速 +10%，對手接這球多耗 25% 體力。</p>
+  <p class="how">地上的黃點是來球的落點，站在它後方等球彈起。球出現白圈時就打得到，按住方向可決定回球落點。揮拍時機「不錯」以上就一定過網，揮太早或太晚才可能掛網。發球按一次拋球，再按一次擊球，抓準時機的完美發球會燃起紫色火焰，球速 +10%，對手接這球多耗 25% 體力。</p>
   <p class="how">對手把球打得很高時，地上會出現紅圈「殺球」。跑到紅圈裡按平擊，趁球還在高處打下去就是殺球，球速 +20%，球會拖著黑色重影。對手也會殺球，所以高吊要打得夠深。</p>
   <p class="how">移動和回擊都會消耗體力，體力越低跑越慢，每分重新發球時會恢復一些。</p>
   <p class="how">雙打時邊線加寬。落點是黃色就由你處理，粉紅色標著隊友名字就交給另一半，你也可以搶著打。四個人輪流發球，接發球依左右區輪流。</p>
@@ -271,7 +271,7 @@ function launch(p,k,tx,ty,pow,o={}){
   let T=k==='lob'&&!o.serve?cl(d/10.5,1.5,2.3):d/(s.v*pow),g=o.serve&&k==='flat'?9.8:s.g,vz,tn=0;
   for(let n=0;n<60;n++){vz=(g*T*T/2-b.z)/T;tn=T*(-b.y)/(ty-b.y);if(b.z+vz*tn-g*tn*tn/2>(o.smash?1.02:1.17))break;T*=1.03}
   if(o.net)vz=(.55-b.z+g*tn*tn/2)/tn;
-  Object.assign(b,{vx:(tx-b.x)/T,vy:(ty-b.y)/T,vz,g,k,n:0,by:p.t,hit:p,serve:!!o.serve,toss:false,dead:false,smash:o.smash,hot:!!o.hot,passed:false});b.high=isHigh(b);
+  Object.assign(b,{vx:(tx-b.x)/T,vy:(ty-b.y)/T,vz,g,k,n:0,by:p.t,hit:p,serve:!!o.serve,toss:false,dead:false,smash:o.smash,hot:!!o.hot,passed:false,why:''});b.high=isHigh(b);
   G.trail=[];p.anim=.32;G.rally++;G.cl=null;
   snd(k==='flat'?230:k==='top'?300:k==='slice'?420:340,.12,'triangle',.3,90);
   for(const q of foes(p)){q.plan=null;q.chk=0;q.smash=false;q.go=b.high&&q.lv&&Math.random()<(q.lv.sm||0);q.re=G.t+(q.lv?q.lv.re:0)}
@@ -279,13 +279,14 @@ function launch(p,k,tx,ty,pow,o={}){
 }
 function serveHit(p,q){
   const l=p.lv,hot=!l&&q>=.95,k=G.tk,b=G.ball,D=dir(p.t);let ax=l?(Math.random()<l.aim?(Math.random()<.5?-1:1):0):aim().x;
-  const box=G.box*2.05,bad=Math.random()<(G.flt?.3:1)*(l?l.err*.9:.02+(1-q)*.45);
+  const box=G.box*2.05,miss=Math.random()<(G.flt?.3:1)*(l?l.err*.9:.02+(1-q)*.45),net=miss&&Math.random()<.4,bad=miss&&!(net&&!l&&q>=OKQ);
   let tx=box+ax*1.45+gauss()*(l?.3:.2+(1-q)*.5),ty=D*(k==='slice'?4.9:5.4+gauss()*.3);
   const pw={flat:1.12,top:1.12,slice:1.3,lob:1.4}[k]*(l?l.pow:.8+.2*q)*(.88+.12*p.st/100)*(G.flt?.9:1)*(hot?HOT.v:1);
   if(bad)ty=D*rnd(8,7);
   spend(p,SH[k].cost*.7);b.z=Math.max(b.z,2.3);
-  launch(p,k,tx,ty,pw,{serve:true,hot,net:bad&&Math.random()<.4});G.st='rally';if(!l){impact(b,k,hot?1:q*.6);if(hot)G.hitAt.c='#b65cff'}if(hot){burst(b.x,b.y,b.z,'#b65cff',18);noise(.45,420,.3,.6);snd(880,.25,'triangle',.16,1320)}
+  launch(p,k,tx,ty,pw,{serve:true,hot,net:bad&&net});G.st='rally';if(!l){impact(b,k,hot?1:q*.6);if(hot)G.hitAt.c='#b65cff'}if(hot){burst(b.x,b.y,b.z,'#b65cff',18);noise(.45,420,.3,.6);snd(880,.25,'triangle',.16,1320)}
 }
+const OKQ=.65;
 /* 擊球：q 為時機品質 0–1 */
 function strike(p,k,q){
   const b=G.ball,l=p.lv,s=SH[k],D=dir(p.t),tired=1-p.st/100,far=Math.abs(b.x-p.x)>1.05,wide=G.dbl?1.3:1;
@@ -302,14 +303,16 @@ function strike(p,k,q){
   }else{
     const a=aim();tx=a.x*3.25*wide+gauss()*(.22+(1-q)*.9);
     ty=D*((a.y>0?10.5:a.y<0?(k==='slice'?3.1:5.2):9)+gauss()*(.3+(1-q)*.8));
-    pr=s.base+(1-q)*s.risk+(low?(k==='flat'?.2:k==='top'?.07:0):0)+(p.st<20?.07:0)+(far?.04:0);
+    pr=(s.base+(1-q)*s.risk+(p.st<20?.07:0)+(far?.04:0))*.55;
   }
-  const miss=Math.random()<pr,net=miss&&Math.random()<(low?.85:.45);
+  // 玩家：時機在「不錯」以上就一定過網，只有揮太早或太晚才可能掛網；低球硬打平擊時再高一點
+  const np=l?0:q>=OKQ?0:(.06+(OKQ-q)*.7)*s.risk/.45+(low&&k==='flat'?.1:0);
+  const net0=!l&&Math.random()<np,miss=net0||Math.random()<pr,net=net0||!!l&&miss&&Math.random()<(low?.85:.45);
   if(miss&&!net){if(Math.random()<.65)ty=D*rnd(14.2,12.4);else tx=(tx>0?1:-1)*(width()+rnd(1.5,.3))}
   spend(p,s.cost);if(smash)p.jump=.32,p.gh=[];
-  launch(p,k,tx,ty,(smash?SMASH.v:1)*(l?l.pow:.82+.18*q)*(1-tired*.14),{net,smash});
+  launch(p,k,tx,ty,(smash?SMASH.v:1)*(l?l.pow:.82+.18*q)*(1-tired*.14),{net,smash});if(net&&!l)b.why=G.late?'揮太晚，掛網了':'揮太早，掛網了';
   G.stats.rally=Math.max(G.stats.rally,G.rally);
-  if(!l){G.stats.hits++;if(smash)G.stats.smash=(G.stats.smash||0)+1;const pf=q>=.95;if(pf)G.stats.perf++;pop(smash?'殺球！球速 +20%':(pf?'完美':q>.65?'不錯':G.late?'太晚':'太早')+' '+s.n);burst(b.x,b.y,b.z,s.c,pf?10:4);impact(b,k,smash?1:pf?.75:q*.5)}
+  if(!l){G.stats.hits++;if(smash)G.stats.smash=(G.stats.smash||0)+1;const pf=q>=.95;if(pf)G.stats.perf++;pop(smash?'殺球！球速 +20%':(pf?'完美':q>=OKQ?'不錯':G.late?'太晚':'太早')+' '+s.n);burst(b.x,b.y,b.z,s.c,pf?10:4);impact(b,k,smash?1:pf?.75:q*.5)}
   if(smash)smashFx(b)
 }
 function smashFx(b){burst(b.x,b.y,b.z,'#ff4d5e',14);noise(.16,700,.5,.7);snd(320,.16,'sawtooth',.12,70)}
@@ -395,7 +398,7 @@ function mine(dt){
   if(p.next&&p.cool<=0){p.sw={...p.next,re:1};p.next=null}
   if(!p.sw)return;const s=p.sw;s.t+=dt;
   const can=!(b.serve&&b.n===0)&&b.by===1&&reach(p,b,1.75);
-  if(can&&(b.y<=p.y+.55||s.t>.5)){
+  if(can&&(b.y<=p.y+.55||s.t>.5)&&!(b.n===1&&b.vz>0&&b.z<.45&&b.y>p.y-.3)){
     const late=b.y<p.y-.35&&s.t<.04;G.late=late;
     const q=cl((late?.6:s.t<=.3?1:1-(s.t-.3)*2)-(Math.abs(b.x-p.x)>1.15?.15:0),.1,1);
     const k=s.k;p.sw=null;p.cool=.15;strike(p,k,s.re?Math.min(q,.85):q);
@@ -427,7 +430,7 @@ function fault(why){
 /* 判定結果：net 掛網、out 出界、two 第二次落地 */
 function judge(k){
   const b=G.ball,w=b.by;
-  if(k==='net')b.serve?fault('掛網'):award(1-w,w?(NET.on?rn()+'掛網':'對手掛網'):'掛網了','err');
+  if(k==='net')b.serve?fault('掛網'):award(1-w,w?(NET.on?rn()+'掛網':'對手掛網'):b.why||'掛網了','err');
   else if(k==='out')b.serve?fault('出界'):award(1-w,w?(NET.on?rn()+'打出界':'對手打出界'):'出界了','err');
   else award(w,b.serve?(w?'被發球直接得分':'ACE！'):w?'沒接到球':'致勝球！',b.serve?'ace':'win');
 }
