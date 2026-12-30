@@ -142,7 +142,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
     <b class="slice">下旋</b><span>慢而低彈、最省體力，按住後方向可放小球</span>
     <b class="lob">高吊</b><span>對手上網時最好用，飛過頭頂他就得轉身追，按住上打更深，太淺會被殺球</span>
   </div>
-  <p class="how">地上的黃點是來球的落點，站在它後方等球彈起。球出現白圈時就打得到，按住方向可決定回球落點。揮拍時機「不錯」以上就一定過網，揮太早或太晚才可能掛網。發球按一次拋球，再按一次擊球，抓準時機的完美發球會燃起紫色火焰，球速 +10%，對手接這球多耗 25% 體力。</p>
+  <p class="how">地上的黃點是來球的落點，站在它後方等球彈起。球出現白圈時就打得到，按住方向可決定回球落點，按住左右會打到邊線附近，先把對手拉到一邊再打另一邊。揮拍時機「不錯」以上就一定過網，揮太早或太晚才可能掛網。發球按一次拋球，再按一次擊球，抓準時機的完美發球會燃起紫色火焰，球速 +10%，對手接這球多耗 25% 體力。</p>
   <p class="how">對手把球打得很高時，地上會出現紅圈「殺球」。跑到紅圈裡按平擊，趁球還在高處打下去就是殺球，球速 +20%，球會拖著黑色重影。對手也會殺球，所以高吊要打得夠深。</p>
   <p class="how">對手回擊你的短球後常會留在網前，這時用高吊越過他。被高吊的人後退比較慢，而且要跑到球的後方才打得到，你自己上網時也一樣。</p>
   <p class="how">移動和回擊都會消耗體力，體力越低跑越慢，每分重新發球時會恢復一些。</p>
@@ -170,7 +170,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{padding:0;margin-bottom:6px}
 <script>
 {
 const $=i=>document.getElementById(i),rnd=(a=1,b=0)=>b+Math.random()*(a-b),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.15;
-const HW=4.115,BL=11.885,SV=6.4,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HW=4.215,DW=5.585,BL=11.885,SV=6.4,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // v 球速, g 飛行重力(旋轉效果), e 彈跳, f 落地後水平保留, cost 體力, risk 時機不佳時的失誤率
 const SH={
  flat:{n:'平擊',c:'#ff8a5c',v:23,g:9.8,e:.72,f:.8,cost:7,base:.03,risk:.45},
@@ -180,7 +180,7 @@ const SH={
 const POS=['up','left','right','down'],ARW={up:'↑',left:'←',right:'→',down:'↓'},PN={up:'上鍵',left:'左鍵',right:'右鍵',down:'下鍵'};
 const DEF={up:'lob',left:'top',right:'flat',down:'slice'};
 const OP=[
- {n:'賴床熊',s:'熊',d:'簡單・慢吞吞',k:'bear',c:'#8c5a3c',sh:'#6fb7e8',v:5.5,err:.18,pow:.9,re:.4,aim:.25,sm:.2,q:.85},
+ {n:'賴床熊',s:'熊',d:'簡單・慢吞吞',k:'bear',c:'#8c5a3c',sh:'#6fb7e8',v:6,err:.18,pow:.9,re:.4,aim:.25,sm:.2,q:.85},
  {n:'已讀不回貓',s:'貓',d:'普通・難捉摸',k:'cat',c:'#6d6a86',sh:'#ffd04f',v:7,err:.12,pow:.94,re:.3,aim:.4,sm:.4,q:1},
  {n:'吃醋兔',s:'兔',d:'困難・火力強',k:'rabbit',c:'#fff1ee',sh:'#e8455f',v:7.5,err:.08,pow:1,re:.2,aim:.6,sm:.65,q:1.5},
  {n:'夜鷹',s:'鷹',d:'魔王・夜空霸主',k:'hawk',c:'#2a2d42',sh:'#ff9a5c',v:8,err:.05,pow:1.05,re:.12,aim:.75,sm:.9,q:2}];
@@ -237,7 +237,7 @@ function lineup(){
   if(G.dbl){G.T[0].push(who(0,1,OP[sv.pal],her));const o2=G.o2;G.T[1].push(who(1,1,o2,o2!==o?o2:{...o,sh:alt}))}
   G.ps=[...G.T[0],...G.T[1]];G.me=G.T[0][0];G.op=G.T[1][0];G.pal=G.T[0][1];
 }
-const dir=t=>t?-1:1,foes=p=>G.T[1-p.t],mate=p=>G.T[p.t][1-p.k],width=()=>G.dbl?5.485:HW;
+const dir=t=>t?-1:1,foes=p=>G.T[1-p.t],mate=p=>G.T[p.t][1-p.k],width=()=>G.dbl?DW:HW;
 const speed=p=>(p.lv?p.lv.v:7.7)*(.5+.5*p.st/100);
 const DRAIN=.8; // 體力消耗倍率，雙方共用
 /* 殺球：對方打出高球時，在球還高過 1.75 公尺時平擊，球速 +20% */
@@ -292,20 +292,20 @@ const LOB={v:12.2,back:.62,gap:.5};
 const OKQ=.65;
 /* 擊球：q 為時機品質 0–1 */
 function strike(p,k,q){
-  const b=G.ball,l=p.lv,s=SH[k],D=dir(p.t),tired=1-p.st/100,far=Math.abs(b.x-p.x)>1.05,wide=G.dbl?1.3:1;
+  const b=G.ball,l=p.lv,s=SH[k],D=dir(p.t),tired=1-p.st/100,far=Math.abs(b.x-p.x)>1.05;
   p.side=(b.x-p.x)*D>=0?1:-1;
   const smash=b.z>SMASH.z&&k==='flat',low=b.z<.42;
   let tx,ty,pr;
   if(l){
     if(G.dbl){ // 找離兩名對手最遠的空檔
       const F=foes(p),gap=x=>Math.min(...F.map(f=>Math.abs(f.x-x)));
-      tx=Math.random()<l.aim?[-4.4,-2.4,0,2.4,4.4].map(x=>[gap(x)+rnd(1.2),x]).sort((a,b)=>b[0]-a[0])[0][1]:rnd(3.4,-3.4);
-    }else{const open=foes(p)[0].x>0?-1:1;tx=Math.random()<l.aim?open*rnd(3.5,2.2):rnd(2.6,-2.6)}
+      tx=Math.random()<l.aim?[-4.5,-2.45,0,2.45,4.5].map(x=>[gap(x)+rnd(1.2),x]).sort((a,b)=>b[0]-a[0])[0][1]:rnd(3.4,-3.4);
+    }else{const open=foes(p)[0].x>0?-1:1;tx=Math.random()<l.aim?open*rnd(3.6,2.3):rnd(2.7,-2.7)}
     ty=D*(k==='slice'&&Math.random()<.18*l.aim?3.4:rnd(10.4,7.2));
     p.up=!G.dbl&&Math.abs(b.y)<8.5&&Math.random()<.7;
     tx+=gauss()*.35;pr=l.err*(k==='flat'?1.35:.8)*(1+tired+(far?1:0));
   }else{
-    const a=aim();tx=a.x*3.25*wide+gauss()*(.22+(1-q)*.9);
+    const a=aim();tx=a.x*(width()-.42)+gauss()*(.22+(1-q)*.9);if(q>=OKQ){const e=width()-.1;tx=cl(tx,-e,e)}   // 時機夠好就不會因為瞄邊線而出界
     ty=D*((a.y>0?10.5:a.y<0?(k==='slice'?3.1:5.2):k==='lob'?10:9)+gauss()*(.3+(1-q)*.8));
     pr=(s.base+(1-q)*s.risk+(p.st<20?.07:0)+(far?.04:0))*.55;
   }
@@ -819,7 +819,7 @@ function fit(){
   const iw=innerWidth,ih=innerHeight,ap=$('app');rot=full&&isTouch()&&ih>iw;W=rot?ih:iw;H=rot?iw:ih;
   ap.style.cssText=rot?`width:${W}px;height:${H}px;transform:translateX(${iw}px) rotate(90deg)`:'';
   const side=isTouch()&&W>H;ap.className=(rot?'rot ':'')+(H<500&&W>H?'short ':'')+(W<=480?'nar':'');dpr=Math.min(2,devicePixelRatio||1);for(const k of[cv,bg]){k.width=W*dpr;k.height=H*dpr}
-  const tc=isTouch(),F0=(side&&!G.bot?Math.max(260,W-378):W*1.05)*.97/(11.6/18.1),n=1/15.6-1/43;
+  const tc=isTouch(),F0=(side&&!G.bot?Math.max(260,W-378):W*1.05)*.97/(11.8/18.1),n=1/15.6-1/43;
   // 對手可能跑到記分板下方時才多留空間
   const clash=W/2-7.4*F0/42<235,top=H<500?88:Math.max(96,H*.13,clash?78+2.75*F0/42:0),bot=H-(!tc?(W<1150?72:40):W<900&&H>W*.8?(W<=480?96:120):10),av=Math.max(180,bot-top);
   F=F0;CH=av/(n*F);if(CH<10.6){CH=10.6;F=av/(n*CH)}if(CH>27)CH=27;
@@ -843,10 +843,10 @@ function back(){
   // 地面
   s=g.createLinearGradient(0,wall,0,H);s.addColorStop(0,'#3aa0a8');s.addColorStop(1,'#237a89');g.fillStyle=s;g.fillRect(0,wall,W,H-wall);
   const q=(a,b,x,y,f)=>poly(g,[pj(a,b),pj(x,b),pj(x,y),pj(a,y)],f);
-  q(-5.485,-BL,5.485,BL,'#d9647f');q(-HW,-BL,HW,BL,'#f08fa2');
+  q(-DW,-BL,DW,BL,'#d9647f');q(-HW,-BL,HW,BL,'#f08fa2');
   for(let i=0;i<4;i++){const a=-BL+i*BL*.5;q(-HW,a,HW,a+BL*.25,'#f39cad')}
   const L=(a,b,x,y,w=.07)=>a===x?q(a-w/2,b,a+w/2,y,'#fff'):q(a,b-w*.9,x,b+w*.9,'#fff');
-  for(const x of[-5.485,-HW,HW,5.485])L(x,-BL,x,BL);L(-5.485,-BL,5.485,-BL,.1);L(-5.485,BL,5.485,BL,.1);L(-HW,-SV,HW,-SV);L(-HW,SV,HW,SV);L(0,-SV,0,SV);L(0,-BL,0,-BL+.3);L(0,BL-.3,0,BL);
+  for(const x of[-DW,-HW,HW,DW])L(x,-BL,x,BL);L(-DW,-BL,DW,-BL,.1);L(-DW,BL,DW,BL,.1);L(-HW,-SV,HW,-SV);L(-HW,SV,HW,SV);L(0,-SV,0,SV);L(0,-BL,0,-BL+.3);L(0,BL-.3,0,BL);
 }
 /* 老鷹臉：異色瞳、怒眉、鉤喙 */
 function hawkFace(g,m){
@@ -1040,8 +1040,8 @@ function drawBall(){
   ell(c,a,z,r+1.5,r+1.5,'#40203f');ell(c,a,z,r,r,'#e9f24d');ell(c,a-r*.3,z-r*.3,r*.35,r*.35,'#fff');
 }
 function net(){
-  const h=1.07,a=pj(-5.9,0),b=pj(5.9,0),t=pj(-5.9,0,h),u=a[2],m=pj(0,0,.914);
-  c.strokeStyle='#ffffff8c';c.lineWidth=1;c.beginPath();for(let x=-5.8;x<5.9;x+=.29){const p=pj(x,0),q=pj(x,0,.98);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}for(let z=.2;z<.95;z+=.2){const p=pj(-5.9,0,z),q=pj(5.9,0,z);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}c.stroke();
+  const h=1.07,a=pj(-6,0),b=pj(6,0),t=pj(-6,0,h),u=a[2],m=pj(0,0,.914);
+  c.strokeStyle='#ffffff8c';c.lineWidth=1;c.beginPath();for(let x=-5.9;x<6;x+=.29){const p=pj(x,0),q=pj(x,0,.98);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}for(let z=.2;z<.95;z+=.2){const p=pj(-6,0,z),q=pj(6,0,z);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}c.stroke();
   c.strokeStyle='#fff';c.lineWidth=Math.max(3,u*.13);c.beginPath();c.moveTo(t[0],t[1]);c.quadraticCurveTo(m[0],m[1]+u*.1,b[0],t[1]);c.stroke();
   c.strokeStyle='#40203f';c.lineWidth=Math.max(3,u*.14);for(const p of[a,b]){c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0],t[1]-2);c.stroke()}
 }
